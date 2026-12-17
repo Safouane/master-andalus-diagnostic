@@ -366,7 +366,7 @@
   <header class="topbar">
     <div class="brand">
       <h1>Diagnostic Dashboard — Master Morocco &amp; Al-Andalus</h1>
-      <p>FLSH Tétouan • S1 2026–2027 • Room 22 • General CS &amp; Digital Tools</p>
+      <p>FLSH Tétouan • 2026–2027 • Prof. <span class="ar">صفوان بودكو</span> • General CS &amp; Digital Tools</p>
     </div>
     <div class="top-actions">
       <span class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">Not connected</span></span>
@@ -524,6 +524,7 @@
             <thead>
               <tr>
                 <th>Name</th>
+                <th>Sex</th>
                 <th>Profile</th>
                 <th>Score</th>
                 <th>Devices</th>
@@ -554,14 +555,14 @@
         <div class="qr-card">
           <div class="ar" style="font-size:0.86rem; color:var(--accent); font-weight:700;">جامعة عبد المالك السعدي – تطوان</div>
           <h2 class="ar" style="margin:4px 0 2px; color:var(--primary); font-size:1.2rem;">الاختبار التشخيصي</h2>
-          <div class="ar" style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">ماستر المغرب والأندلس • غير مُنَقَّط</div>
+          <div class="ar" style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">ماستر المغرب والأندلس • الأسدوس الأول (2026–2027) • الأستاذ: صفوان بودكو</div>
           <div id="qrContainer"></div>
           <div class="ar" style="font-size:0.9rem; font-weight:700; color:var(--primary); margin-top:6px;">امسح الرمز بكاميرا الهاتف للبدء</div>
           <div id="qrUrlCaption" style="font-size:0.74rem; color:var(--muted); word-break:break-all; margin-top:6px;"></div>
         </div>
 
         <div class="card no-print">
-          <h3>Share with Students in Room 22</h3>
+          <h3>Share with Students</h3>
           <p class="card-sub" style="margin-bottom:14px;">Once you host <code style="background:#eee;padding:1px 5px;border-radius:4px;">index.html</code> (GitHub Pages, Netlify, or Vercel), verify the URL below and project the QR code on the Data Show.</p>
 
           <label style="font-size:0.8rem; font-weight:600; color:var(--muted); display:block; margin-bottom:4px;">Student Form URL</label>
@@ -589,7 +590,7 @@
     <button class="btn projector-close" id="projectorCloseBtn">✕ Close (ESC)</button>
     <div class="ar" style="font-size:1.15rem; color:#e9d5aa; font-weight:700;">جامعة عبد المالك السعدي • كلية الآداب والعلوم الإنسانية – تطوان</div>
     <h1 class="ar" style="font-size:clamp(1.7rem, 3.8vw, 2.6rem); margin:8px 0 4px; font-weight:800;">امسح الرمز لبدء الاختبار التشخيصي</h1>
-    <p class="ar" style="font-size:1.1rem; color:rgba(255,255,255,0.86); margin:0;">ماستر المغرب والأندلس: التاريخ وامتداداته • اختبار غير مُنَقَّط (15–20 دقيقة)</p>
+    <p class="ar" style="font-size:1.1rem; color:rgba(255,255,255,0.86); margin:0;">ماستر المغرب والأندلس: التاريخ وامتداداته • الأسدوس الأول (2026–2027) • الأستاذ: صفوان بودكو</p>
     <div class="projector-box"><div id="qrProjector"></div></div>
     <div id="projectorUrl" style="font-size:1rem; color:#e9d5aa; word-break:break-all; max-width:90vw;"></div>
   </div>
@@ -928,11 +929,21 @@
         renderFeedback();
       }
 
+      function displayName(r) {
+        const combined = [r.first_name, r.last_name].filter(Boolean).join(" ").trim();
+        return combined || r.full_name || "Anonymous";
+      }
+      function sexLabel(v) {
+        if (v === "male") return "ذكر";
+        if (v === "female") return "أنثى";
+        return "—";
+      }
+
       function renderStudentsTable() {
         const q = (document.getElementById("searchInput").value || "").toLowerCase();
         const pf = document.getElementById("profileFilter").value;
         const filtered = rows.filter(r => {
-          const name = String(r.full_name || "Anonymous").toLowerCase();
+          const name = displayName(r).toLowerCase();
           const id = String(r.submission_id || "").toLowerCase();
           if (q && !name.includes(q) && !id.includes(q)) return false;
           if (pf && profileOf(r) !== pf) return false;
@@ -941,7 +952,7 @@
 
         const tbody = document.getElementById("studentsTbody");
         if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">No matching students.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">No matching students.</td></tr>';
           return;
         }
         tbody.innerHTML = filtered.map((r, idx) => {
@@ -950,7 +961,8 @@
           const devs = splitMulti(r.devices).join(", ") || "—";
           const dt = r.timestamp ? new Date(r.timestamp).toLocaleString([], { dateStyle: "short", timeStyle: "short" }) : "—";
           return `<tr data-idx="${rows.indexOf(r)}">
-            <td class="ar" style="font-weight:700;text-align:left;">${escapeHtml(r.full_name || "Anonymous")}</td>
+            <td class="ar" style="font-weight:700;text-align:left;">${escapeHtml(displayName(r))}</td>
+            <td class="ar" style="text-align:left;">${sexLabel(r.sex)}</td>
             <td><span class="pill pill-${p}">Profile ${p}</span></td>
             <td><strong>${s}</strong> / 8</td>
             <td>${escapeHtml(devs)}</td>
@@ -968,15 +980,15 @@
         const diffs = rows.filter(r => String(r.q23_biggest_difficulty || "").trim());
         const desires = rows.filter(r => String(r.q24_desired_skill || "").trim());
         document.getElementById("fbDifficulties").innerHTML = diffs.length
-          ? diffs.map(r => `<div class="fb-item">${escapeHtml(r.q23_biggest_difficulty)}<div class="fb-meta">${escapeHtml(r.full_name || "Anonymous")} • Profile ${profileOf(r)}</div></div>`).join("")
+          ? diffs.map(r => `<div class="fb-item">${escapeHtml(r.q23_biggest_difficulty)}<div class="fb-meta">${escapeHtml(displayName(r))} • Profile ${profileOf(r)}</div></div>`).join("")
           : '<p style="color:var(--muted);font-size:0.84rem;">No comments submitted yet.</p>';
         document.getElementById("fbDesired").innerHTML = desires.length
-          ? desires.map(r => `<div class="fb-item">${escapeHtml(r.q24_desired_skill)}<div class="fb-meta">${escapeHtml(r.full_name || "Anonymous")} • Profile ${profileOf(r)}</div></div>`).join("")
+          ? desires.map(r => `<div class="fb-item">${escapeHtml(r.q24_desired_skill)}<div class="fb-meta">${escapeHtml(displayName(r))} • Profile ${profileOf(r)}</div></div>`).join("")
           : '<p style="color:var(--muted);font-size:0.84rem;">No suggestions submitted yet.</p>';
       }
 
       function openDetail(r) {
-        document.getElementById("detailTitle").textContent = `${r.full_name || "Anonymous"} — Profile ${profileOf(r)} (${scoreOf(r)}/8)`;
+        document.getElementById("detailTitle").textContent = `${displayName(r)} (${sexLabel(r.sex)}) — Profile ${profileOf(r)} (${scoreOf(r)}/8)`;
         const checks = OBJ_CHECKS.map(([k, ans, label]) => {
           const ok = r[k] === ans;
           return `<div>${ok ? "✅" : "❌"} <strong>${label}:</strong> ${escapeHtml(r[k] || "—")}</div>`;
@@ -1071,10 +1083,13 @@
           const devices = hasLaptop ? ["laptop"] : ["smartphone"];
           if (tier === 0 && !hasLaptop && Math.random() < 0.4) devices.push("none");
 
+          const parts = name.split(" ");
           const r = {
             submission_id: `DEMO-${String(i + 1).padStart(3, "0")}`,
             timestamp: new Date(Date.now() - (22 - i) * 3600000).toISOString(),
-            full_name: name,
+            first_name: parts[0],
+            last_name: parts.slice(1).join(" "),
+            sex: i % 2 === 0 ? "male" : "female",
             devices: devices.join(" | "),
             os: hasLaptop ? (tier === 2 && Math.random() < 0.25 ? "macOS" : "Windows") : "unknown",
             internet: tier === 0 ? pick(["medium", "poor"]) : tier === 1 ? pick(["good", "medium"]) : "good",

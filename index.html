@@ -6,26 +6,28 @@
   <title>الاختبار التشخيصي | ماستر المغرب والأندلس</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f5f2eb;
-      --surface: #ffffff;
-      --surface-soft: #faf8f4;
-      --primary: #0f3d3e;
-      --primary-light: #18585a;
-      --primary-tint: #e8f1f1;
-      --accent: #b68938;
-      --accent-tint: #f8f1e3;
-      --text: #1c2424;
-      --muted: #5a6666;
-      --border: #e1dcd1;
+      --bg: #f6f1e7;
+      --surface: #fffdf9;
+      --surface-soft: #faf6ee;
+      --primary: #0d3b3e;       /* Deep Andalusian Emerald / Fez Teal */
+      --primary-light: #16565a;
+      --primary-tint: #e6f0ef;
+      --terracotta: #9e472a;    /* Marrakech / Alhambra Terracotta */
+      --terracotta-tint: #f9ece7;
+      --accent: #c5963e;        /* Warm Andalusian Brass / Gold */
+      --accent-tint: #f8f0dc;
+      --text: #1c2222;
+      --muted: #5d635f;
+      --border: #dfd6c5;
       --danger: #b42318;
       --danger-tint: #fef3f2;
       --success: #166534;
       --success-tint: #ecfdf3;
       --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 61, 62, 0.06);
+      --shadow: 0 3px 12px rgba(13, 59, 62, 0.07);
     }
 
     * { box-sizing: border-box; }
@@ -34,16 +36,18 @@
       margin: 0;
       padding: 0;
       font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      /* Subtle Moroccan-Andalusian 8-point zellige tile pattern */
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c5963e' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M30 5 L37 23 L55 30 L37 37 L30 55 L23 37 L5 30 L23 23 Z'/%3E%3Crect x='18' y='18' width='24' height='24' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
       color: var(--text);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle top Andalusian accent strip */
+    /* Zellige mosaic top bar */
     .top-strip {
-      height: 5px;
-      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 33%, var(--terracotta) 66%, var(--primary) 100%);
     }
 
     /* Sticky progress bar */
@@ -51,28 +55,25 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 253, 249, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
     }
-    .progress-inner {
-      max-width: 760px;
-      margin: 0 auto;
-    }
+    .progress-inner { max-width: 760px; margin: 0 auto; }
     .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
       margin-bottom: 6px;
       gap: 8px;
     }
     .progress-meta .step-name {
       color: var(--muted);
-      font-weight: 500;
+      font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -86,7 +87,7 @@
     .progress-fill {
       height: 100%;
       width: 16.6%;
-      background: linear-gradient(90deg, var(--accent), var(--primary));
+      background: linear-gradient(90deg, var(--terracotta), var(--accent), var(--primary));
       border-radius: 999px;
       transition: width 0.35s ease;
     }
@@ -97,44 +98,44 @@
       padding: 20px 14px 56px;
     }
 
-    /* Hero header card */
+    /* Hero header card — Andalusian Palace / Zellige aesthetic */
     .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #164e50 100%);
+      background:
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e8cb8b' stroke-opacity='0.14' stroke-width='1.1'%3E%3Cpath d='M40 8 L49 31 L72 40 L49 49 L40 72 L31 49 L8 40 L31 31 Z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #0a2e30 0%, var(--primary) 55%, #194b4d 100%);
       color: #fff;
-      border-radius: 18px;
-      padding: 24px 22px;
+      border-radius: 20px;
+      padding: 26px 22px 22px;
       margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(15, 61, 62, 0.16);
+      border: 1px solid rgba(197, 150, 62, 0.45);
+      box-shadow: 0 10px 28px rgba(13, 59, 62, 0.22);
       position: relative;
       overflow: hidden;
     }
-    .hero::after {
+    .hero::before {
       content: "";
       position: absolute;
-      inset-inline-end: -40px;
-      top: -40px;
-      width: 160px;
-      height: 160px;
-      border: 2px solid rgba(182, 137, 56, 0.25);
-      border-radius: 28px;
-      transform: rotate(25deg);
+      inset: 7px;
+      border: 1px solid rgba(232, 203, 139, 0.25);
+      border-radius: 14px;
       pointer-events: none;
     }
     .hero-kicker {
-      font-size: 0.82rem;
-      color: #e9d5aa;
-      font-weight: 600;
-      letter-spacing: 0.2px;
+      font-size: 0.84rem;
+      color: #edd49b;
+      font-weight: 700;
     }
     .hero h1 {
-      margin: 6px 0 8px;
-      font-size: clamp(1.25rem, 4vw, 1.65rem);
-      font-weight: 800;
+      font-family: "Amiri", "Cairo", serif;
+      margin: 8px 0 6px;
+      font-size: clamp(1.45rem, 4.4vw, 1.95rem);
+      font-weight: 700;
       line-height: 1.4;
+      color: #fffdf7;
     }
     .hero-sub {
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.94rem;
+      color: rgba(255, 253, 247, 0.9);
       margin: 0 0 14px;
     }
     .hero-badges {
@@ -147,30 +148,35 @@
       align-items: center;
       gap: 6px;
       font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 11px;
+      font-weight: 700;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.13);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
     .badge.gold {
-      background: rgba(182, 137, 56, 0.28);
-      border-color: rgba(233, 213, 170, 0.5);
-      color: #fff7e6;
+      background: rgba(197, 150, 62, 0.3);
+      border-color: rgba(237, 212, 155, 0.55);
+      color: #fff7e2;
+    }
+    .badge.terra {
+      background: rgba(158, 71, 42, 0.55);
+      border-color: rgba(240, 179, 156, 0.45);
+      color: #fff;
     }
 
     .notice {
       background: var(--accent-tint);
-      border: 1px solid #e6d4ae;
-      border-right: 4px solid var(--accent);
+      border: 1px solid #e2cfa1;
+      border-right: 4px solid var(--terracotta);
       border-radius: 12px;
       padding: 13px 16px;
       font-size: 0.9rem;
-      color: #443518;
+      color: #3f3016;
       margin-bottom: 18px;
     }
-    .notice strong { color: #2b210d; }
+    .notice strong { color: #261b09; }
 
     /* Section steps */
     .step { display: none; animation: fadeIn 0.25s ease; }
@@ -183,20 +189,21 @@
     .section-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       margin: 4px 0 14px;
     }
     .section-num {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--terracotta));
       color: #fff;
       font-weight: 800;
       font-size: 1rem;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      border: 1px solid rgba(197, 150, 62, 0.5);
     }
     .section-title h2 {
       margin: 0;
@@ -232,16 +239,34 @@
       margin-bottom: 10px;
       color: var(--text);
     }
-    .q-label .req {
-      color: var(--danger);
-      margin-right: 3px;
-    }
+    .q-label .req { color: var(--danger); margin-right: 3px; }
     .q-hint {
       display: block;
       font-size: 0.82rem;
       font-weight: 400;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+
+    /* Choice mode indicator pill */
+    .q-mode {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .q-mode.single {
+      background: var(--primary-tint);
+      color: var(--primary);
+      border: 1px solid #c5dada;
+    }
+    .q-mode.multi {
+      background: var(--terracotta-tint);
+      color: var(--terracotta);
+      border: 1px solid #e7c2b5;
     }
 
     .err-msg {
@@ -252,6 +277,13 @@
       margin-top: 8px;
     }
     .card.invalid .err-msg { display: block; }
+
+    /* Name 2-column grid */
+    .name-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
 
     /* Inputs */
     input[type="text"], textarea {
@@ -273,13 +305,8 @@
     textarea { min-height: 92px; resize: vertical; }
 
     /* Choice pills / cards */
-    .options {
-      display: grid;
-      gap: 8px;
-    }
-    .options.two-col {
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    }
+    .options { display: grid; gap: 8px; }
+    .options.two-col { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
     .opt {
       display: flex;
       align-items: flex-start;
@@ -294,7 +321,7 @@
       min-height: 46px;
       user-select: none;
     }
-    .opt:hover { border-color: #9cb3b3; background: #fff; }
+    .opt:hover { border-color: var(--accent); background: #fff; }
     .opt input {
       margin-top: 5px;
       accent-color: var(--primary);
@@ -310,12 +337,7 @@
       color: var(--primary);
     }
 
-    /* Inline LTR technical code */
-    .ltr {
-      direction: ltr;
-      unicode-bidi: isolate;
-      display: inline-block;
-    }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
     code.term {
       direction: ltr;
       unicode-bidi: isolate;
@@ -328,7 +350,7 @@
       border: 1px solid #d5dfdf;
     }
 
-    /* Responsive Likert (1-4) rows */
+    /* Responsive Likert (1-4) */
     .likert-legend {
       display: flex;
       flex-wrap: wrap;
@@ -341,12 +363,9 @@
       padding: 8px 12px;
       margin-bottom: 12px;
     }
-    .likert-legend span b { color: var(--primary); }
+    .likert-legend span b { color: var(--terracotta); }
 
-    .likert-item {
-      padding: 12px 0;
-      border-bottom: 1px solid #eeeae1;
-    }
+    .likert-item { padding: 12px 0; border-bottom: 1px solid #ede6d8; }
     .likert-item:last-child { border-bottom: none; padding-bottom: 2px; }
     .likert-item.missing-row {
       background: var(--danger-tint);
@@ -354,17 +373,8 @@
       padding: 12px 10px;
       border-radius: 10px;
     }
-    .likert-text {
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-    .likert-scale {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
+    .likert-text { font-size: 0.92rem; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+    .likert-scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .likert-scale label {
       display: flex;
       flex-direction: column;
@@ -382,10 +392,7 @@
       transition: all 0.15s ease;
       min-height: 50px;
     }
-    .likert-scale label b {
-      font-size: 0.96rem;
-      color: var(--text);
-    }
+    .likert-scale label b { font-size: 0.96rem; color: var(--text); }
     .likert-scale input { display: none; }
     .likert-scale label:has(input:checked) {
       background: var(--primary);
@@ -395,7 +402,7 @@
     }
     .likert-scale label:has(input:checked) b { color: #fff; }
 
-    /* Priority ranker (Q22) */
+    /* Priority ranker */
     .rank-row {
       display: flex;
       align-items: center;
@@ -430,8 +437,8 @@
       transform: scale(1.05);
     }
     .rank-btn.selected[data-rank="1"] {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--terracotta);
+      border-color: var(--terracotta);
     }
 
     /* Footer nav */
@@ -460,7 +467,7 @@
     .btn-primary {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(15, 61, 62, 0.22);
+      box-shadow: 0 4px 12px rgba(13, 59, 62, 0.22);
     }
     .btn-primary:hover { background: var(--primary-light); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -471,7 +478,7 @@
     }
     .btn-secondary:hover { border-color: var(--primary); background: var(--primary-tint); }
     .btn-submit {
-      background: linear-gradient(135deg, var(--primary), #18625a);
+      background: linear-gradient(135deg, var(--primary), var(--terracotta));
       color: #fff;
       padding-inline: 30px;
     }
@@ -499,7 +506,7 @@
     /* Success view */
     .success-card {
       display: none;
-      background: #fff;
+      background: var(--surface);
       border: 1px solid #bfe6cc;
       border-radius: 18px;
       padding: 36px 22px;
@@ -540,7 +547,8 @@
       font-size: 0.82rem;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
+      .name-grid { grid-template-columns: 1fr; }
       .rank-row { flex-direction: column; align-items: stretch; }
       .rank-btns { justify-content: flex-end; }
       .btn { flex: 1; }
@@ -567,11 +575,11 @@
     <section class="hero">
       <div class="hero-kicker">جامعة عبد المالك السعدي • كلية الآداب والعلوم الإنسانية – تطوان</div>
       <h1>اختبار تشخيصي: المعلوميات والأدوات الرقمية في البحث التاريخي</h1>
-      <p class="hero-sub">ماستر المغرب والأندلس: التاريخ وامتداداته — الفصل الأول (2026–2027) • ق. 22</p>
+      <p class="hero-sub">ماستر المغرب والأندلس: التاريخ وامتداداته — الأسدوس الأول (2026–2027)</p>
       <div class="hero-badges">
+        <span class="badge terra">الأستاذ: صفوان بودكو</span>
         <span class="badge gold">غير مُنَقَّط</span>
         <span class="badge">المدة: 15–20 دقيقة</span>
-        <span class="badge">حفظ تلقائي للمسودة</span>
       </div>
     </section>
 
@@ -586,22 +594,37 @@
           <div class="section-num">1</div>
           <div>
             <h2>المعلومات العامة والولوج التقني</h2>
-            <p>معلومات أساسية حول التجهيزات والولوج إلى الأنترنت</p>
+            <p>معلومات أساسية حول الهوية والتجهيزات والولوج إلى الأنترنت</p>
           </div>
         </div>
 
         <div class="card">
-          <label class="q-label" for="full_name">
-            1. الاسم الكامل
+          <span class="q-label">1. الاسم الشخصي والعائلي
             <span class="q-hint">اختياري، لكن يُستحسن إدراجه لمساعدة الأستاذ على توجيه المجموعات التطبيقية.</span>
-          </label>
-          <input type="text" id="full_name" name="full_name" placeholder="مثال: محمد العلمي" autocomplete="name" />
+          </span>
+          <div class="name-grid">
+            <div>
+              <label for="first_name" style="display:block;font-size:0.84rem;font-weight:600;color:var(--muted);margin-bottom:4px;">الاسم الشخصي</label>
+              <input type="text" id="first_name" name="first_name" placeholder="مثال: محمد" autocomplete="given-name" />
+            </div>
+            <div>
+              <label for="last_name" style="display:block;font-size:0.84rem;font-weight:600;color:var(--muted);margin-bottom:4px;">الاسم العائلي</label>
+              <input type="text" id="last_name" name="last_name" placeholder="مثال: العلمي" autocomplete="family-name" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-required="sex">
+          <span class="q-label">2. الجنس <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
+          <div class="options two-col">
+            <label class="opt"><input type="radio" name="sex" value="male" /> ذكر</label>
+            <label class="opt"><input type="radio" name="sex" value="female" /> أنثى</label>
+          </div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card" data-required-group="devices">
-          <span class="q-label">2. ما هي الأجهزة التي تتوفر عليها حالياً وتستعملها في دراستك؟ <span class="req">*</span>
-            <span class="q-hint">يمكن اختيار أكثر من إجابة.</span>
-          </span>
+          <span class="q-label">3. ما هي الأجهزة التي تتوفر عليها حالياً وتستعملها في دراستك؟ <span class="req">*</span> <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options">
             <label class="opt"><input type="checkbox" name="devices" value="laptop" /> حاسوب محمول (<span class="ltr">Laptop / PC portable</span>) شخصي</label>
             <label class="opt"><input type="checkbox" name="devices" value="desktop" /> حاسوب مكتبي (<span class="ltr">PC de bureau</span>) شخصي أو عائلي</label>
@@ -613,45 +636,45 @@
         </div>
 
         <div class="card" data-required="os">
-          <span class="q-label">3. ما هو نظام التشغيل (<span class="ltr">Système d'exploitation</span>) الذي اعتدت العمل عليه؟ <span class="req">*</span></span>
+          <span class="q-label">4. ما هو نظام التشغيل (<span class="ltr">Système d'exploitation</span>) الذي اعتدت العمل عليه؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
             <label class="opt"><input type="radio" name="os" value="Windows" /> <span class="ltr">Windows</span></label>
             <label class="opt"><input type="radio" name="os" value="macOS" /> <span class="ltr">macOS</span></label>
             <label class="opt"><input type="radio" name="os" value="Linux" /> <span class="ltr">Linux</span></label>
             <label class="opt"><input type="radio" name="os" value="unknown" /> لا أعرف</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card" data-required="internet">
-          <span class="q-label">4. كيف تقيّم جودة اتصالك بالأنترنت خارج الكلية؟ <span class="req">*</span></span>
+          <span class="q-label">5. كيف تقيّم جودة اتصالك بالأنترنت خارج الكلية؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
             <label class="opt"><input type="radio" name="internet" value="good" /> جيد ومستقر (<span class="ltr">Wi-Fi / Fibre / ADSL</span>)</label>
             <label class="opt"><input type="radio" name="internet" value="medium" /> متوسط أو محدود (تعبئة الهاتف <span class="ltr">4G/5G</span> فقط)</label>
             <label class="opt"><input type="radio" name="internet" value="poor" /> ضعيف أو غير متوفر بانتظام</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card" data-required="interface_lang">
-          <span class="q-label">5. بأي لغة تفضّل التعامل مع واجهات البرامج والحاسوب؟ <span class="req">*</span></span>
+          <span class="q-label">6. بأي لغة تفضّل التعامل مع واجهات البرامج والحاسوب؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
             <label class="opt"><input type="radio" name="interface_lang" value="ar" /> العربية</label>
             <label class="opt"><input type="radio" name="interface_lang" value="fr" /> الفرنسية</label>
             <label class="opt"><input type="radio" name="interface_lang" value="en" /> الإنجليزية</label>
             <label class="opt"><input type="radio" name="interface_lang" value="es" /> الإسبانية</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card" data-required="prior_training">
-          <span class="q-label">6. هل سبق لك أن تلقيت تكويناً (جامعياً أو ذاتياً أو في مركز خاص) في المعلوميات أو المكتبيات (<span class="ltr">Bureautique</span>)؟ <span class="req">*</span></span>
+          <span class="q-label">7. هل سبق لك أن تلقيت تكويناً (جامعياً أو ذاتياً أو في مركز خاص) في المعلوميات أو المكتبيات (<span class="ltr">Bureautique</span>)؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
             <label class="opt"><input type="radio" name="prior_training" value="regular" /> نعم، بشكل منتظم</label>
             <label class="opt"><input type="radio" name="prior_training" value="limited" /> نعم، بشكل محدود</label>
             <label class="opt"><input type="radio" name="prior_training" value="none" /> لا، أبداً</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
       </div>
 
@@ -666,7 +689,7 @@
         </div>
 
         <div class="card" data-likert-group="basics">
-          <span class="q-label">أ. التقييم الذاتي لمهارات تدبير الملفات <span class="req">*</span></span>
+          <span class="q-label">أ. التقييم الذاتي لمهارات تدبير الملفات <span class="req">*</span> <span class="q-mode single">اختر تقييماً واحداً لكل مهارة</span></span>
           <div class="likert-legend">
             <span><b>1</b> = لا أعرفها</span>
             <span><b>2</b> = مبتدئ</span>
@@ -678,7 +701,7 @@
         </div>
 
         <div class="card" data-required="q7_word_ext">
-          <span class="q-label">7. أي من امتدادات الملفات التالية يمثل ملفاً نصياً قابلاً للتعديل في برنامج <span class="ltr">Word</span>؟ <span class="req">*</span></span>
+          <span class="q-label">8. أي من امتدادات الملفات التالية يمثل ملفاً نصياً قابلاً للتعديل في برنامج <span class="ltr">Word</span>؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
             <label class="opt"><input type="radio" name="q7_word_ext" value=".pdf" /> <code class="term">.pdf</code></label>
             <label class="opt"><input type="radio" name="q7_word_ext" value=".docx" /> <code class="term">.docx</code></label>
@@ -686,11 +709,11 @@
             <label class="opt"><input type="radio" name="q7_word_ext" value=".jpg" /> <code class="term">.jpg</code></label>
             <label class="opt"><input type="radio" name="q7_word_ext" value="unknown" /> لا أعرف</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card" data-required="q8_send_format">
-          <span class="q-label">8. إذا أردت إرسال بحثك النهائي أو عرضك إلى أستاذ عبر البريد الإلكتروني لضمان عدم تغيّر التنسيق أو الخطوط عند فتحه في حاسوب آخر، ما هي أفضل صيغة؟ <span class="req">*</span></span>
+          <span class="q-label">9. إذا أردت إرسال بحثك النهائي أو عرضك إلى أستاذ عبر البريد الإلكتروني لضمان عدم تغيّر التنسيق أو الخطوط عند فتحه في حاسوب آخر، ما هي أفضل صيغة؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
             <label class="opt"><input type="radio" name="q8_send_format" value=".docx" /> <code class="term">.docx</code></label>
             <label class="opt"><input type="radio" name="q8_send_format" value=".txt" /> <code class="term">.txt</code></label>
@@ -698,7 +721,7 @@
             <label class="opt"><input type="radio" name="q8_send_format" value=".png" /> <code class="term">.png</code></label>
             <label class="opt"><input type="radio" name="q8_send_format" value="unknown" /> لا أعرف</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
       </div>
 
@@ -713,7 +736,7 @@
         </div>
 
         <div class="card" data-likert-group="office">
-          <span class="q-label">أ. التقييم الذاتي (<span class="ltr">Word</span> و<span class="ltr">PowerPoint</span>) <span class="req">*</span></span>
+          <span class="q-label">أ. التقييم الذاتي (<span class="ltr">Word</span> و<span class="ltr">PowerPoint</span>) <span class="req">*</span> <span class="q-mode single">اختر تقييماً واحداً لكل مهارة</span></span>
           <div class="likert-legend">
             <span><b>1</b> = لا أعرفها</span>
             <span><b>2</b> = مبتدئ</span>
@@ -725,19 +748,17 @@
         </div>
 
         <div class="card" data-required="q9_ppt_experience">
-          <span class="q-label">9. هل سبق لك أن أعددت وقدمت عرضاً باستخدام <span class="ltr">PowerPoint</span> خلال مسار الإجازة أو في أنشطة أخرى؟ <span class="req">*</span></span>
+          <span class="q-label">10. هل سبق لك أن أعددت وقدمت عرضاً باستخدام <span class="ltr">PowerPoint</span> خلال مسار الإجازة أو في أنشطة أخرى؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
             <label class="opt"><input type="radio" name="q9_ppt_experience" value="many" /> نعم، عدة مرات</label>
             <label class="opt"><input type="radio" name="q9_ppt_experience" value="few" /> نعم، مرة أو مرتين</label>
             <label class="opt"><input type="radio" name="q9_ppt_experience" value="never" /> لا، لم يسبق لي</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card">
-          <span class="q-label">10. ما هي أدوات العروض التقديمية الأخرى التي تعرفها أو استعملتها؟
-            <span class="q-hint">يمكن اختيار أكثر من إجابة.</span>
-          </span>
+          <span class="q-label">11. ما هي أدوات العروض التقديمية الأخرى التي تعرفها أو استعملتها؟ <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options two-col">
             <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="Canva" /> <span class="ltr">Canva</span></label>
             <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="Google Slides" /> <span class="ltr">Google Slides</span></label>
@@ -748,14 +769,14 @@
         </div>
 
         <div class="card" data-required="q11_slide_best_practice">
-          <span class="q-label">11. أثناء إعداد شريحة (<span class="ltr">Slide</span>) في عرض تاريخي أكاديمي، ما هي الممارسة الأفضل؟ <span class="req">*</span></span>
+          <span class="q-label">12. أثناء إعداد شريحة (<span class="ltr">Slide</span>) في عرض تاريخي أكاديمي، ما هي الممارسة الأفضل؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
             <label class="opt"><input type="radio" name="q11_slide_best_practice" value="paragraphs" /> نسخ فقرات كاملة من البحث في الشريحة لقراءتها حرفياً أمام الأستاذ والطلبة</label>
             <label class="opt"><input type="radio" name="q11_slide_best_practice" value="concise" /> الاكتفاء بأفكار مركزة وعناوين واضحة مع دعمها بخريطة أو صورة أو خط زمني، وشرح التفاصيل شفهياً</label>
             <label class="opt"><input type="radio" name="q11_slide_best_practice" value="decor" /> استخدام أكبر عدد ممكن من الألوان والخطوط والحركات لجذب الانتباه</label>
             <label class="opt"><input type="radio" name="q11_slide_best_practice" value="unknown" /> لا أعرف</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
       </div>
 
@@ -770,9 +791,7 @@
         </div>
 
         <div class="card" data-required-group="q12_search_habits">
-          <span class="q-label">12. عند إعداد بحث في التاريخ (مثلاً حول المغرب والأندلس في العصر القديم)، ما هي الوسائل التي تعتمد عليها غالباً في بداية البحث؟ <span class="req">*</span>
-            <span class="q-hint">يمكن اختيار أكثر من إجابة.</span>
-          </span>
+          <span class="q-label">13. عند إعداد بحث في التاريخ (مثلاً حول المغرب والأندلس في العصر القديم)، ما هي الوسائل التي تعتمد عليها غالباً في بداية البحث؟ <span class="req">*</span> <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options">
             <label class="opt"><input type="checkbox" name="q12_search_habits" value="google" /> البحث العام في <span class="ltr">Google</span></label>
             <label class="opt"><input type="checkbox" name="q12_search_habits" value="wikipedia" /> ويكيبيديا (<span class="ltr">Wikipedia</span>)</label>
@@ -785,7 +804,7 @@
         </div>
 
         <div class="card" data-likert-group="databases">
-          <span class="q-label">13. حدّد مدى معرفتك واستعمالك للمنصات وقواعد البيانات التالية: <span class="req">*</span></span>
+          <span class="q-label">14. حدّد مدى معرفتك واستعمالك للمنصات وقواعد البيانات التالية: <span class="req">*</span> <span class="q-mode single">اختر تقييماً واحداً لكل منصة</span></span>
           <div class="likert-legend">
             <span><b>1</b> = لم أسمع بها</span>
             <span><b>2</b> = سمعت بها فقط</span>
@@ -797,35 +816,35 @@
         </div>
 
         <div class="card" data-required="q14_exact_phrase">
-          <span class="q-label">14. إذا أردت البحث في <span class="ltr">Google</span> عن العبارة الدقيقة <em>«موريتانيا الطنجية في العصر الروماني»</em> كما هي بالضبط، أي صيغة تستعمل؟ <span class="req">*</span></span>
+          <span class="q-label">15. إذا أردت البحث في <span class="ltr">Google</span> عن العبارة الدقيقة <em>«موريتانيا الطنجية في العصر الروماني»</em> كما هي بالضبط، أي صيغة تستعمل؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
             <label class="opt"><input type="radio" name="q14_exact_phrase" value="plain" /> موريتانيا الطنجية في العصر الروماني (بدون علامات)</label>
             <label class="opt"><input type="radio" name="q14_exact_phrase" value="quotes" /> "موريتانيا الطنجية في العصر الروماني" (بين علامتي تنصيص)</label>
             <label class="opt"><input type="radio" name="q14_exact_phrase" value="plus_minus" /> موريتانيا+الطنجية-الروماني</label>
             <label class="opt"><input type="radio" name="q14_exact_phrase" value="unknown" /> لا أعرف</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card" data-required="q15_pdf_operator">
-          <span class="q-label">15. ما هو الرمز الذي يُضاف إلى عبارة البحث في <span class="ltr">Google</span> للحصول على ملفات بصيغة <code class="term">PDF</code> فقط (مثل مقالات أو كتب أو أطروحات)؟ <span class="req">*</span></span>
+          <span class="q-label">16. ما هو الرمز الذي يُضاف إلى عبارة البحث في <span class="ltr">Google</span> للحصول على ملفات بصيغة <code class="term">PDF</code> فقط (مثل مقالات أو كتب أو أطروحات)؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
             <label class="opt"><input type="radio" name="q15_pdf_operator" value="only:pdf" /> <code class="term">only:pdf</code></label>
             <label class="opt"><input type="radio" name="q15_pdf_operator" value="filetype:pdf" /> <code class="term">filetype:pdf</code></label>
             <label class="opt"><input type="radio" name="q15_pdf_operator" value="download:pdf" /> <code class="term">download:pdf</code></label>
             <label class="opt"><input type="radio" name="q15_pdf_operator" value="unknown" /> لا أعرف</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card" data-required="q16_wikipedia">
-          <span class="q-label">16. في البحث الأكاديمي التاريخي، هل يُعتبر الاستشهاد بمقالة من ويكيبيديا (<span class="ltr">Wikipedia</span>) كمرجع علمي رئيسي أمراً مقبولاً؟ <span class="req">*</span></span>
+          <span class="q-label">17. في البحث الأكاديمي التاريخي، هل يُعتبر الاستشهاد بمقالة من ويكيبيديا (<span class="ltr">Wikipedia</span>) كمرجع علمي رئيسي أمراً مقبولاً؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
             <label class="opt"><input type="radio" name="q16_wikipedia" value="always" /> نعم، دائماً</label>
             <label class="opt"><input type="radio" name="q16_wikipedia" value="starting_point" /> لا، لكن يمكن استعمالها كنقطة انطلاق أولية للاطلاع على الفكرة العامة والمراجع المذكورة في أسفلها فقط</label>
             <label class="opt"><input type="radio" name="q16_wikipedia" value="unknown" /> لا أعرف</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
       </div>
 
@@ -840,20 +859,18 @@
         </div>
 
         <div class="card" data-required="q17_ai_frequency">
-          <span class="q-label">17. كيف تصف علاقتك الحالية بأدوات الذكاء الاصطناعي (<span class="ltr">AI / IA</span>)؟ <span class="req">*</span></span>
+          <span class="q-label">18. كيف تصف علاقتك الحالية بأدوات الذكاء الاصطناعي (<span class="ltr">AI / IA</span>)؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
             <label class="opt"><input type="radio" name="q17_ai_frequency" value="never" /> لم أستعملها قط</label>
             <label class="opt"><input type="radio" name="q17_ai_frequency" value="curious" /> جربتها مرة أو مرتين بدافع الفضول</label>
             <label class="opt"><input type="radio" name="q17_ai_frequency" value="sometimes" /> أستعملها أحياناً في دراستي أو حياتي اليومية</label>
             <label class="opt"><input type="radio" name="q17_ai_frequency" value="regularly" /> أستعملها بشكل منتظم في البحث أو التلخيص أو الترجمة</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card">
-          <span class="q-label">18. ما هي أدوات الذكاء الاصطناعي التي سبق لك استعمالها؟
-            <span class="q-hint">يمكن اختيار أكثر من إجابة.</span>
-          </span>
+          <span class="q-label">19. ما هي أدوات الذكاء الاصطناعي التي سبق لك استعمالها؟ <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options two-col">
             <label class="opt"><input type="checkbox" name="q18_ai_tools" value="ChatGPT" /> <span class="ltr">ChatGPT</span></label>
             <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Gemini" /> <span class="ltr">Google Gemini</span></label>
@@ -868,9 +885,7 @@
         </div>
 
         <div class="card">
-          <span class="q-label">19. في حال سبق لك استعمال الذكاء الاصطناعي، في أي المهام استعنت به؟
-            <span class="q-hint">يمكن اختيار أكثر من إجابة.</span>
-          </span>
+          <span class="q-label">20. في حال سبق لك استعمال الذكاء الاصطناعي، في أي المهام استعنت به؟ <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options">
             <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="summarize" /> تلخيص نصوص أو مقالات طويلة</label>
             <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="translate" /> ترجمة نصوص من أو إلى الفرنسية / الإسبانية / الإنجليزية</label>
@@ -882,25 +897,25 @@
         </div>
 
         <div class="card" data-required="q20_ai_hallucination">
-          <span class="q-label">20. عندما تطلب من أداة مثل <span class="ltr">ChatGPT</span> أن تعطيك قائمة بخمسة كتب أو مقالات مع أرقام الصفحات حول «المغرب والأندلس في العصر القديم»، ما هو الموقف العلمي الصحيح تجاه الإجابة؟ <span class="req">*</span></span>
+          <span class="q-label">21. عندما تطلب من أداة مثل <span class="ltr">ChatGPT</span> أن تعطيك قائمة بخمسة كتب أو مقالات مع أرقام الصفحات حول «المغرب والأندلس في العصر القديم»، ما هو الموقف العلمي الصحيح تجاه الإجابة؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
             <label class="opt"><input type="radio" name="q20_ai_hallucination" value="trust" /> اعتمادها مباشرة في البحث لأن الذكاء الاصطناعي لا يخطئ في المراجع</label>
             <label class="opt"><input type="radio" name="q20_ai_hallucination" value="verify" /> التحقق من وجود كل مرجع ومؤلفه ومضمونه في مصادر وقواعد بيانات موثوقة، لأن الذكاء الاصطناعي قد يختلق مراجع غير حقيقية (ما يُعرف بـ «الهلوسة» / <span class="ltr">Hallucination</span>)</label>
             <label class="opt"><input type="radio" name="q20_ai_hallucination" value="en_fr_only" /> قبولها فقط إذا كانت مكتوبة باللغة الإنجليزية أو الفرنسية</label>
             <label class="opt"><input type="radio" name="q20_ai_hallucination" value="unknown" /> لا أعرف</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
 
         <div class="card" data-required="q21_ai_ethics">
-          <span class="q-label">21. أي من الممارسات التالية تُعدّ استعمالاً أخلاقياً ومقبولاً للذكاء الاصطناعي في البحث التاريخي الجامعي؟ <span class="req">*</span></span>
+          <span class="q-label">22. أي من الممارسات التالية تُعدّ استعمالاً أخلاقياً ومقبولاً للذكاء الاصطناعي في البحث التاريخي الجامعي؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
             <label class="opt"><input type="radio" name="q21_ai_ethics" value="copy_paste" /> نسخ فقرات كاملة أنتجها الذكاء الاصطناعي وتقديمها على أنها من كتابتك الخاصة</label>
             <label class="opt"><input type="radio" name="q21_ai_ethics" value="ethical" /> الاستعانة به لفهم فكرة صعبة، أو مقارنة ترجمات نص تاريخي، أو تنظيم خطة أولية، مع مراجعة كل معلومة وتوثيقها من مصادرها الأصلية</label>
             <label class="opt"><input type="radio" name="q21_ai_ethics" value="fake_footnotes" /> الاعتماد عليه لكتابة الإحالات والحواشي السفلية دون قراءة الكتاب الأصلي</label>
             <label class="opt"><input type="radio" name="q21_ai_ethics" value="unknown" /> لا أعرف</label>
           </div>
-          <div class="err-msg">يُرجى اختيار إجابة.</div>
+          <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
       </div>
 
@@ -915,7 +930,7 @@
         </div>
 
         <div class="card" id="rankCard">
-          <span class="q-label">22. رتّب المحاور الثلاثة التالية حسب أهميتها وحاجتك إليها <span class="req">*</span>
+          <span class="q-label">23. رتّب المحاور الثلاثة التالية حسب أهميتها وحاجتك إليها <span class="req">*</span> <span class="q-mode single">رتبة واحدة مختلفة لكل محور (1 إلى 3)</span>
             <span class="q-hint">اختر الرقم <strong>1</strong> للأكثر أولوية، و<strong>2</strong> للثاني، و<strong>3</strong> للأقل أولوية.</span>
           </span>
           <div class="rank-row" data-pillar="powerpoint">
@@ -946,14 +961,14 @@
         </div>
 
         <div class="card">
-          <label class="q-label" for="q23">23. ما هي أكبر صعوبة تواجهك حالياً عند استعمال الحاسوب أو الأنترنت في دراستك؟
-            <span class="q-hint">اختياري.</span>
+          <label class="q-label" for="q23">24. ما هي أكبر صعوبة تواجهك حالياً عند استعمال الحاسوب أو الأنترنت في دراستك؟
+            <span class="q-hint">اختياري — إجابة حرة.</span>
           </label>
           <textarea id="q23" name="q23_biggest_difficulty" placeholder="اكتب بإيجاز أبرز الصعوبات التي تواجهك..."></textarea>
         </div>
 
         <div class="card">
-          <label class="q-label" for="q24">24. هل هناك مهارة أو أداة معينة تتمنى أن نتعلمها خلال هذا الفصل؟
+          <label class="q-label" for="q24">25. هل هناك مهارة أو أداة معينة تتمنى أن نتعلمها خلال هذا الأسدوس؟
             <span class="q-hint">اختياري — مثال: تصميم خرائط وخطوط زمنية، تنظيم المراجع بـ Zotero، ترجمة نصوص إسبانية أو فرنسية، تنسيق رسالة الماستر...</span>
           </label>
           <textarea id="q24" name="q24_desired_skill" placeholder="شاركنا اقتراحاتك..."></textarea>
@@ -987,7 +1002,7 @@
   <script src="config.js"></script>
   <script>
     (function () {
-      const DRAFT_KEY = "andalus_diag_draft_v1";
+      const DRAFT_KEY = "andalus_diag_draft_v2";
       const LOCAL_SUB_KEY = "andalus_diag_local_submissions_v1";
 
       const LIKERT_LABELS_SKILL = ["لا أعرفها", "مبتدئ", "متوسط", "متمكن"];
@@ -1047,7 +1062,6 @@
       renderLikert("likert-office", OFFICE_ITEMS, LIKERT_LABELS_SKILL);
       renderLikert("likert-databases", DB_ITEMS, LIKERT_LABELS_DB);
 
-      // Stepper state
       const steps = Array.from(document.querySelectorAll(".step"));
       const totalSteps = steps.length;
       let currentStep = 1;
@@ -1086,7 +1100,7 @@
         if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      // Priority ranker (Q22) — guarantees unique 1, 2, 3
+      // Priority ranker — guarantees unique 1, 2, 3
       const ranks = { powerpoint: null, research: null, ai: null };
       function syncRankButtons() {
         document.querySelectorAll(".rank-row").forEach(row => {
@@ -1102,11 +1116,8 @@
           const pillar = row.dataset.pillar;
           const chosen = Number(btn.dataset.rank);
           const prev = ranks[pillar];
-          // Swap if another pillar currently holds this rank
           for (const k of Object.keys(ranks)) {
-            if (k !== pillar && ranks[k] === chosen) {
-              ranks[k] = prev;
-            }
+            if (k !== pillar && ranks[k] === chosen) ranks[k] = prev;
           }
           ranks[pillar] = chosen;
           syncRankButtons();
@@ -1115,7 +1126,7 @@
         });
       });
 
-      // Exclusive "none" checkbox handling for Q10, Q18, Q19
+      // Exclusive "none" checkbox handling
       ["q10_other_ppt_tools", "q18_ai_tools", "q19_ai_tasks"].forEach(name => {
         form.addEventListener("change", e => {
           if (e.target.name !== name) return;
@@ -1129,7 +1140,6 @@
         });
       });
 
-      // Clear invalid styling on interaction
       form.addEventListener("change", e => {
         const card = e.target.closest(".card");
         if (card) card.classList.remove("invalid");
@@ -1143,24 +1153,20 @@
         const stepEl = steps[stepNum - 1];
         let firstInvalid = null;
 
-        // Required radio
         stepEl.querySelectorAll("[data-required]").forEach(card => {
           const name = card.dataset.required;
-          const checked = form.querySelector(`input[name="${name}"]:checked`);
-          const ok = Boolean(checked);
+          const ok = Boolean(form.querySelector(`input[name="${name}"]:checked`));
           card.classList.toggle("invalid", !ok);
           if (!ok && !firstInvalid) firstInvalid = card;
         });
 
-        // Required checkbox group
         stepEl.querySelectorAll("[data-required-group]").forEach(card => {
           const name = card.dataset.requiredGroup;
-          const checked = form.querySelectorAll(`input[name="${name}"]:checked`).length > 0;
-          card.classList.toggle("invalid", !checked);
-          if (!checked && !firstInvalid) firstInvalid = card;
+          const ok = form.querySelectorAll(`input[name="${name}"]:checked`).length > 0;
+          card.classList.toggle("invalid", !ok);
+          if (!ok && !firstInvalid) firstInvalid = card;
         });
 
-        // Likert groups
         stepEl.querySelectorAll("[data-likert-group]").forEach(card => {
           let allOk = true;
           card.querySelectorAll(".likert-item").forEach(row => {
@@ -1173,7 +1179,6 @@
           if (!allOk && !firstInvalid) firstInvalid = card;
         });
 
-        // Step 6 ranker
         if (stepNum === 6) {
           const vals = Object.values(ranks);
           const ok = vals.includes(1) && vals.includes(2) && vals.includes(3);
@@ -1191,37 +1196,27 @@
       }
 
       prevBtn.addEventListener("click", () => {
-        if (currentStep > 1) {
-          currentStep--;
-          updateStepUI(true);
-        }
+        if (currentStep > 1) { currentStep--; updateStepUI(true); }
       });
 
       nextBtn.addEventListener("click", () => {
-        if (validateStep(currentStep)) {
-          currentStep++;
-          updateStepUI(true);
-        }
+        if (validateStep(currentStep)) { currentStep++; updateStepUI(true); }
       });
 
       function collectPayload() {
         const data = {};
-        // Text & textarea
         form.querySelectorAll('input[type="text"], textarea').forEach(el => {
           data[el.name] = el.value.trim();
         });
-        // Radios
         const radioNames = new Set(Array.from(form.querySelectorAll('input[type="radio"]')).map(r => r.name));
         radioNames.forEach(name => {
           const checked = form.querySelector(`input[name="${name}"]:checked`);
           data[name] = checked ? checked.value : "";
         });
-        // Checkboxes
         const cbNames = new Set(Array.from(form.querySelectorAll('input[type="checkbox"]')).map(c => c.name));
         cbNames.forEach(name => {
           data[name] = Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map(c => c.value);
         });
-        // Priority ranks
         for (const [pillar, r] of Object.entries(ranks)) {
           if (r === 1) data.q22_priority_1 = pillar;
           if (r === 2) data.q22_priority_2 = pillar;
@@ -1233,8 +1228,7 @@
 
       function saveDraft() {
         try {
-          const draft = { payload: collectPayload(), ranks: ranks, step: currentStep };
-          localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+          localStorage.setItem(DRAFT_KEY, JSON.stringify({ payload: collectPayload(), ranks: ranks, step: currentStep }));
         } catch (_) {}
       }
 
@@ -1252,25 +1246,20 @@
               });
             } else if (typeof v === "string" && v !== "") {
               const radio = form.querySelector(`input[type="radio"][name="${k}"][value="${CSS.escape(v)}"]`);
-              if (radio) {
-                radio.checked = true;
-              } else {
+              if (radio) radio.checked = true;
+              else {
                 const input = form.querySelector(`input[type="text"][name="${k}"], textarea[name="${k}"]`);
                 if (input) input.value = v;
               }
             }
           });
-          if (draft.ranks) {
-            Object.assign(ranks, draft.ranks);
-            syncRankButtons();
-          }
+          if (draft.ranks) { Object.assign(ranks, draft.ranks); syncRankButtons(); }
         } catch (_) {}
       }
 
       restoreDraft();
       updateStepUI(false);
 
-      // Submit handler
       function computeLocalScore(d) {
         let s = 0;
         if (d.q7_word_ext === ".docx") s++;
@@ -1305,7 +1294,6 @@
             if (!json.ok) throw new Error(json.error || "Server error");
             showSuccess(json.id, json.timestamp, false);
           } else {
-            // Local preview mode (for testing before deploying Google Apps Script)
             const id = "LOCAL-" + Date.now().toString().slice(-6);
             const ts = new Date().toISOString();
             const score = computeLocalScore(payload);
