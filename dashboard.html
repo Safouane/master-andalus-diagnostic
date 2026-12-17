@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instructor Dashboard | Master Morocco &amp; Al-Andalus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f6;
+      --primary: #0f3d3e;
+      --primary-light: #18585a;
+      --primary-tint: #e8f1f1;
+      --accent: #b68938;
+      --accent-tint: #f8f1e3;
+      --text: #182020;
+      --muted: #5c6868;
+      --border: #e1ded6;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --warn: #b45309;
+      --warn-tint: #fffbeb;
+      --success: #166534;
+      --success-tint: #ecfdf3;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 61, 62, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Cairo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .ar { font-family: "Cairo", sans-serif; direction: rtl; unicode-bidi: isolate; }
+
+    /* Header */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand h1 { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.2px; }
+    .brand p { margin: 0; font-size: 0.78rem; color: rgba(255,255,255,0.78); }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #facc15; }
+    .status-pill.live .status-dot { background: #4ade80; }
+    .status-pill.demo .status-dot { background: #60a5fa; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn.gold { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.gold:hover { background: #9f752b; }
+    .btn.dark { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.dark:hover { background: var(--primary-light); }
+    .btn.outline { background: #fff; border-color: var(--border); color: var(--primary); }
+    .btn.outline:hover { background: var(--primary-tint); border-color: var(--primary); }
+
+    /* Tabs */
+    .tabs-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 22px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 13px 16px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
+
+    /* Layout */
+    .main { max-width: 1260px; margin: 0 auto; padding: 20px 18px 50px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .banner {
+      background: var(--accent-tint);
+      border: 1px solid #e5d2ab;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .banner.hidden { display: none; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 1.85rem; font-weight: 800; color: var(--primary); margin: 4px 0 2px; line-height: 1.1; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card h3 { margin: 0; font-size: 0.98rem; font-weight: 700; color: var(--primary); }
+    .card-sub { font-size: 0.78rem; color: var(--muted); margin: 2px 0 0; }
+    .chart-box { position: relative; height: 260px; }
+    .chart-box.tall { height: 420px; }
+    .chart-box.sm { height: 220px; }
+
+    /* Insights list */
+    .insights { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .insights li {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .insights li.warn { background: var(--warn-tint); border-color: #fde68a; color: #78350f; }
+    .insights li.danger { background: var(--danger-tint); border-color: #fecaca; color: #7f1d1d; }
+    .insights li.good { background: var(--success-tint); border-color: #bbf7d0; color: #14532d; }
+
+    /* Profile badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .pill-A { background: var(--danger-tint); color: var(--danger); border: 1px solid #fecaca; }
+    .pill-B { background: var(--warn-tint); color: var(--warn); border: 1px solid #fde68a; }
+    .pill-C { background: var(--success-tint); color: var(--success); border: 1px solid #bbf7d0; }
+
+    /* Table */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .toolbar input, .toolbar select {
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); background: var(--surface-soft); }
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:hover { background: var(--primary-tint); }
+
+    /* Feedback cards */
+    .feedback-list { display: grid; gap: 8px; max-height: 360px; overflow-y: auto; }
+    .fb-item {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-family: "Cairo", sans-serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 0.92rem;
+    }
+    .fb-meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; direction: ltr; text-align: left; font-family: "Inter", sans-serif; }
+
+    /* QR Panel */
+    .qr-layout { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 22px; align-items: start; }
+    .qr-card {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    #qrContainer {
+      display: inline-block;
+      padding: 12px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+    }
+    #qrContainer img, #qrContainer canvas { display: block; }
+    .input-group { display: flex; gap: 8px; margin-bottom: 12px; }
+    .input-group input {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* Fullscreen Projector Overlay */
+    .projector {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: linear-gradient(135deg, var(--primary) 0%, #103233 100%);
+      color: #fff;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+    }
+    .projector.open { display: flex; }
+    .projector-box {
+      background: #fff;
+      padding: 22px;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      margin: 18px 0;
+    }
+    .projector-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 30, 30, 0.55);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal h3 { margin: 0 0 12px; color: var(--primary); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    .field input { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 9px; font-family: inherit; font-size: 0.88rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s;
+      z-index: 300;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 780px) {
+      .qr-layout { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .topbar, .tabs-bar, .no-print, .banner { display: none !important; }
+      body { background: #fff; }
+      .tab-panel { display: none !important; }
+      #tab-qr { display: block !important; }
+      .qr-layout { display: block; text-align: center; }
+      .qr-card { border: 3px solid #000; margin: 40px auto; max-width: 480px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Diagnostic Dashboard — Master Morocco &amp; Al-Andalus</h1>
+      <p>FLSH Tétouan • S1 2026–2027 • Room 22 • General CS &amp; Digital Tools</p>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">Not connected</span></span>
+      <button class="btn" id="refreshBtn" title="Fetch latest from Google Sheets">↻ Refresh</button>
+      <button class="btn" id="demoBtn" title="Toggle realistic sample data">★ Demo Data</button>
+      <button class="btn" id="csvBtn">↓ CSV</button>
+      <button class="btn gold" id="summaryBtn" title="Copy Markdown digest for Step 2 syllabus design">⧉ Copy Step 2 Summary</button>
+      <button class="btn" id="settingsBtn">⚙ Settings</button>
+    </div>
+  </header>
+
+  <nav class="tabs-bar">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="skills">Skills &amp; Gaps</button>
+    <button class="tab-btn" data-tab="access">Access &amp; AI</button>
+    <button class="tab-btn" data-tab="students">Students &amp; Feedback</button>
+    <button class="tab-btn" data-tab="qr">QR Code &amp; Share</button>
+  </nav>
+
+  <main class="main">
+    <div class="banner" id="setupBanner">
+      <span><strong>Setup tip:</strong> Connect your Google Sheet in <strong>Settings</strong> (Apps Script URL + Dashboard Key), or click <strong>Demo Data</strong> to explore the charts now.</span>
+      <button class="btn dark" id="bannerDemoBtn">Load 22 Sample Students</button>
+    </div>
+
+    <!-- ==================== OVERVIEW ==================== -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Responses</div>
+          <div class="kpi-val" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiLast">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Avg Objective Score</div>
+          <div class="kpi-val" id="kpiScore">—</div>
+          <div class="kpi-sub">Out of 8 check items</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">PC / Laptop Access</div>
+          <div class="kpi-val" id="kpiPC">—</div>
+          <div class="kpi-sub" id="kpiPhoneOnly">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">AI Hallucination Aware</div>
+          <div class="kpi-val" id="kpiHalluc">—</div>
+          <div class="kpi-sub">Answered Q20 correctly</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Top Student Priority</div>
+          <div class="kpi-val" id="kpiTopPrio" style="font-size:1.3rem; padding-top:6px;">—</div>
+          <div class="kpi-sub" id="kpiTopPrioSub">Ranked #1 in Q22</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head"><div><h3>Student Profiles (A / B / C)</h3><p class="card-sub">Based on objective score &amp; PC access</p></div></div>
+          <div class="chart-box sm"><canvas id="chartProfiles"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Priority #1 Votes (Q22)</h3><p class="card-sub">Which pillar students need most</p></div></div>
+          <div class="chart-box sm"><canvas id="chartPriorities"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Section Self-Rating Avg (1–4)</h3><p class="card-sub">Higher = more confident</p></div></div>
+          <div class="chart-box sm"><canvas id="chartSections"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h3>Actionable Insights for Step 2</h3><p class="card-sub">Auto-generated from current dataset</p></div></div>
+        <ul class="insights" id="insightsList"></ul>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS & GAPS ==================== -->
+    <section class="tab-panel" id="tab-skills">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Objective Check Accuracy (Q7–Q21)</h3><p class="card-sub">% of students answering each diagnostic question correctly</p></div>
+        </div>
+        <div class="chart-box"><canvas id="chartObjective"></canvas></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><div><h3>Basics &amp; Office Self-Ratings (1–4)</h3><p class="card-sub">Red &lt; 2.0 • Amber 2.0–2.9 • Teal ≥ 3.0</p></div></div>
+          <div class="chart-box tall"><canvas id="chartSkillsOffice"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Databases &amp; Reference Tools (1–4)</h3><p class="card-sub">Q13 familiarity &amp; usage</p></div></div>
+          <div class="chart-box tall"><canvas id="chartSkillsDB"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACCESS & AI ==================== -->
+    <section class="tab-panel" id="tab-access">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head"><h3>Devices Owned (Q2)</h3></div>
+          <div class="chart-box sm"><canvas id="chartDevices"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Internet Quality (Q4)</h3></div>
+          <div class="chart-box sm"><canvas id="chartInternet"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Interface Language (Q5)</h3></div>
+          <div class="chart-box sm"><canvas id="chartLang"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>AI Usage Frequency (Q17)</h3></div>
+          <div class="chart-box sm"><canvas id="chartAiFreq"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>PowerPoint Experience (Q9)</h3></div>
+          <div class="chart-box sm"><canvas id="chartPptExp"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>AI Tools Used (Q18)</h3></div>
+          <div class="chart-box"><canvas id="chartAiTools"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>AI Tasks Tried (Q19)</h3></div>
+          <div class="chart-box"><canvas id="chartAiTasks"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDENTS & FEEDBACK ==================== -->
+    <section class="tab-panel" id="tab-students">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Student Submissions</h3><p class="card-sub">Click any row to inspect full answers</p></div>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Search by name or ID..." style="flex:1; min-width:200px;" />
+          <select id="profileFilter">
+            <option value="">All Profiles</option>
+            <option value="A">Profile A — Foundational</option>
+            <option value="B">Profile B — Developing</option>
+            <option value="C">Profile C — Intermediate+</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Profile</th>
+                <th>Score</th>
+                <th>Devices</th>
+                <th>Top Priority</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><div><h3>Biggest Difficulties (Q23)</h3><p class="card-sub">Open-ended student comments</p></div></div>
+          <div class="feedback-list" id="fbDifficulties"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Requested Skills &amp; Tools (Q24)</h3><p class="card-sub">Open-ended student suggestions</p></div></div>
+          <div class="feedback-list" id="fbDesired"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QR CODE & SHARE ==================== -->
+    <section class="tab-panel" id="tab-qr">
+      <div class="qr-layout">
+        <div class="qr-card">
+          <div class="ar" style="font-size:0.86rem; color:var(--accent); font-weight:700;">جامعة عبد المالك السعدي – تطوان</div>
+          <h2 class="ar" style="margin:4px 0 2px; color:var(--primary); font-size:1.2rem;">الاختبار التشخيصي</h2>
+          <div class="ar" style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">ماستر المغرب والأندلس • غير مُنَقَّط</div>
+          <div id="qrContainer"></div>
+          <div class="ar" style="font-size:0.9rem; font-weight:700; color:var(--primary); margin-top:6px;">امسح الرمز بكاميرا الهاتف للبدء</div>
+          <div id="qrUrlCaption" style="font-size:0.74rem; color:var(--muted); word-break:break-all; margin-top:6px;"></div>
+        </div>
+
+        <div class="card no-print">
+          <h3>Share with Students in Room 22</h3>
+          <p class="card-sub" style="margin-bottom:14px;">Once you host <code style="background:#eee;padding:1px 5px;border-radius:4px;">index.html</code> (GitHub Pages, Netlify, or Vercel), verify the URL below and project the QR code on the Data Show.</p>
+
+          <label style="font-size:0.8rem; font-weight:600; color:var(--muted); display:block; margin-bottom:4px;">Student Form URL</label>
+          <div class="input-group">
+            <input type="text" id="qrUrlInput" placeholder="https://your-site.netlify.app/index.html" />
+            <button class="btn dark" id="qrUpdateBtn">Update QR</button>
+          </div>
+          <div id="fileWarn" class="banner hidden" style="margin-bottom:12px;">
+            You are currently viewing a local <code style="margin:0 4px;">file://</code> path. Students on their phones can only open an <code style="margin:0 4px;">https://</code> hosted URL — paste it above after hosting.
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+            <button class="btn gold" id="projectorBtn">⛶ Projector Fullscreen</button>
+            <button class="btn dark" id="downloadQrBtn">↓ Download PNG</button>
+            <button class="btn outline" id="copyLinkBtn">⧉ Copy Link</button>
+            <button class="btn outline" onclick="window.print()">🖨 Print Poster</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Projector Overlay -->
+  <div class="projector" id="projectorOverlay">
+    <button class="btn projector-close" id="projectorCloseBtn">✕ Close (ESC)</button>
+    <div class="ar" style="font-size:1.15rem; color:#e9d5aa; font-weight:700;">جامعة عبد المالك السعدي • كلية الآداب والعلوم الإنسانية – تطوان</div>
+    <h1 class="ar" style="font-size:clamp(1.7rem, 3.8vw, 2.6rem); margin:8px 0 4px; font-weight:800;">امسح الرمز لبدء الاختبار التشخيصي</h1>
+    <p class="ar" style="font-size:1.1rem; color:rgba(255,255,255,0.86); margin:0;">ماستر المغرب والأندلس: التاريخ وامتداداته • اختبار غير مُنَقَّط (15–20 دقيقة)</p>
+    <div class="projector-box"><div id="qrProjector"></div></div>
+    <div id="projectorUrl" style="font-size:1rem; color:#e9d5aa; word-break:break-all; max-width:90vw;"></div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h3>Dashboard Settings</h3>
+      <div class="field">
+        <label>Google Apps Script Web App URL</label>
+        <input type="text" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="field">
+        <label>Dashboard Access Key (matches DASHBOARD_KEY in apps-script.gs)</label>
+        <input type="password" id="cfgKey" placeholder="Enter your private key" />
+      </div>
+      <div class="field">
+        <label>Public Student Form URL (for QR code)</label>
+        <input type="text" id="cfgFormUrl" placeholder="https://your-site.vercel.app/" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button class="btn outline" id="settingsCancel">Cancel</button>
+        <button class="btn dark" id="settingsSave">Save &amp; Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal" style="max-width:640px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="detailTitle" style="margin:0;">Student Details</h3>
+        <button class="btn outline" id="detailClose">✕</button>
+      </div>
+      <div id="detailBody" style="font-size:0.86rem; display:grid; gap:8px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const SETTINGS_KEY = "andalus_diag_settings_v1";
+      const LOCAL_SUB_KEY = "andalus_diag_local_submissions_v1";
+
+      const BASICS_META = [
+        ["basics_folders", "Folders & Naming"],
+        ["basics_shortcuts", "Shortcuts (Ctrl+C/V/S)"],
+        ["basics_cloud", "Cloud (Drive/OneDrive)"],
+        ["basics_zip", "ZIP / RAR"],
+        ["basics_email", "Academic Email"],
+        ["basics_transfer", "Phone/USB Transfer"]
+      ];
+      const OFFICE_META = [
+        ["office_word_rtl", "Word: Arabic RTL"],
+        ["office_word_footnotes", "Word: Footnotes"],
+        ["office_word_toc", "Word: Auto TOC"],
+        ["office_word_media", "Word: Images/Maps"],
+        ["office_ppt_create", "PPT: Create Slides"],
+        ["office_ppt_design", "PPT: Visual Design"],
+        ["office_ppt_anim", "PPT: Animations"],
+        ["office_ppt_present", "Present w/ Data Show"]
+      ];
+      const DB_META = [
+        ["db_scholar", "Google Scholar"],
+        ["db_toubkal", "IMIST / Toubkal"],
+        ["db_shamela", "Al-Maktaba Al-Shamela"],
+        ["db_mandumah", "Dar Al-Mandumah"],
+        ["db_gallica", "Archive.org / Gallica"],
+        ["db_dialnet", "Dialnet (Spanish)"],
+        ["db_jstor", "JSTOR / Persée / Cairn"],
+        ["db_academia", "Academia / ResearchGate"],
+        ["db_zotero", "Zotero / Mendeley"]
+      ];
+      const OBJ_CHECKS = [
+        ["q7_word_ext", ".docx", "Q7 Word (.docx)"],
+        ["q8_send_format", ".pdf", "Q8 Send (.pdf)"],
+        ["q11_slide_best_practice", "concise", "Q11 Slide Design"],
+        ["q14_exact_phrase", "quotes", 'Q14 Exact ("...")'],
+        ["q15_pdf_operator", "filetype:pdf", "Q15 filetype:pdf"],
+        ["q16_wikipedia", "starting_point", "Q16 Wikipedia"],
+        ["q20_ai_hallucination", "verify", "Q20 AI Hallucinations"],
+        ["q21_ai_ethics", "ethical", "Q21 AI Ethics"]
+      ];
+      const PILLAR_LABELS = { powerpoint: "PowerPoint", research: "Academic Research", ai: "Applied AI" };
+
+      let settings = loadSettings();
+      let rows = [];
+      let isDemo = false;
+      const charts = {};
+
+      function loadSettings() {
+        const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+        const cfg = window.DIAG_CONFIG || {};
+        return {
+          scriptUrl: saved.scriptUrl || cfg.APPS_SCRIPT_URL || "",
+          key: saved.key || "",
+          formUrl: saved.formUrl || cfg.STUDENT_FORM_URL || defaultFormUrl()
+        };
+      }
+      function defaultFormUrl() {
+        if (location.protocol.startsWith("http")) {
+          return new URL("index.html", location.href).href;
+        }
+        return "";
+      }
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3000);
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Data helpers
+      function splitMulti(val) {
+        if (Array.isArray(val)) return val.filter(Boolean);
+        return String(val || "").split("|").map(s => s.trim()).filter(Boolean);
+      }
+      function num(v) { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; }
+      function avg(arr) {
+        const valid = arr.filter(v => v !== null && !Number.isNaN(v));
+        if (!valid.length) return 0;
+        return valid.reduce((a, b) => a + b, 0) / valid.length;
+      }
+      function scoreOf(r) {
+        if (r.objective_score !== undefined && r.objective_score !== "") return Number(r.objective_score);
+        let s = 0;
+        OBJ_CHECKS.forEach(([k, ans]) => { if (r[k] === ans) s++; });
+        return s;
+      }
+      function profileOf(r) {
+        if (r.profile) return String(r.profile);
+        const s = scoreOf(r);
+        const devs = splitMulti(r.devices);
+        const hasPC = devs.includes("laptop") || devs.includes("desktop");
+        if (s <= 3 || (!hasPC && s <= 4)) return "A";
+        if (s <= 6) return "B";
+        return "C";
+      }
+      function pct(part, total) { return total ? Math.round((part / total) * 100) : 0; }
+      function barColor(val) { return val < 2 ? "#b42318" : val < 3 ? "#d97706" : "#0f3d3e"; }
+
+      function makeChart(id, config) {
+        if (charts[id]) charts[id].destroy();
+        charts[id] = new Chart(document.getElementById(id), config);
+      }
+
+      function renderAll() {
+        const n = rows.length;
+        document.getElementById("setupBanner").classList.toggle("hidden", n > 0 || Boolean(settings.scriptUrl && settings.key));
+
+        // KPIs
+        document.getElementById("kpiTotal").textContent = n;
+        if (!n) {
+          ["kpiScore","kpiPC","kpiHalluc","kpiTopPrio"].forEach(id => document.getElementById(id).textContent = "—");
+          document.getElementById("kpiLast").textContent = "No responses yet";
+          document.getElementById("kpiPhoneOnly").textContent = "—";
+          document.getElementById("insightsList").innerHTML = "<li>No data yet. Load <strong>Demo Data</strong> or connect your Google Sheet.</li>";
+          document.getElementById("studentsTbody").innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">No submissions yet.</td></tr>';
+          document.getElementById("fbDifficulties").innerHTML = "";
+          document.getElementById("fbDesired").innerHTML = "";
+          return;
+        }
+
+        const latest = rows.map(r => r.timestamp).filter(Boolean).sort().slice(-1)[0];
+        document.getElementById("kpiLast").textContent = latest ? "Latest: " + new Date(latest).toLocaleDateString() : "";
+
+        const scores = rows.map(scoreOf);
+        const avgScore = avg(scores);
+        document.getElementById("kpiScore").textContent = avgScore.toFixed(1) + " / 8";
+
+        let pcCount = 0, phoneOnly = 0;
+        rows.forEach(r => {
+          const d = splitMulti(r.devices);
+          if (d.includes("laptop") || d.includes("desktop")) pcCount++;
+          else if (d.includes("smartphone") || d.includes("none")) phoneOnly++;
+        });
+        document.getElementById("kpiPC").textContent = pct(pcCount, n) + "%";
+        document.getElementById("kpiPhoneOnly").textContent = `${phoneOnly} student(s) without PC`;
+
+        const hallucOk = rows.filter(r => r.q20_ai_hallucination === "verify").length;
+        document.getElementById("kpiHalluc").textContent = pct(hallucOk, n) + "%";
+
+        const prioCounts = { powerpoint: 0, research: 0, ai: 0 };
+        rows.forEach(r => { if (prioCounts[r.q22_priority_1] !== undefined) prioCounts[r.q22_priority_1]++; });
+        const topPrio = Object.entries(prioCounts).sort((a, b) => b[1] - a[1])[0];
+        document.getElementById("kpiTopPrio").textContent = PILLAR_LABELS[topPrio[0]] || "—";
+        document.getElementById("kpiTopPrioSub").textContent = `${topPrio[1]}/${n} ranked #1 (${pct(topPrio[1], n)}%)`;
+
+        // Profiles chart
+        const prof = { A: 0, B: 0, C: 0 };
+        rows.forEach(r => { prof[profileOf(r)] = (prof[profileOf(r)] || 0) + 1; });
+        makeChart("chartProfiles", {
+          type: "doughnut",
+          data: {
+            labels: [`A — Foundational (${prof.A})`, `B — Developing (${prof.B})`, `C — Intermediate+ (${prof.C})`],
+            datasets: [{ data: [prof.A, prof.B, prof.C], backgroundColor: ["#b42318", "#d97706", "#0f3d3e"], borderWidth: 2, borderColor: "#fff" }]
+          },
+          options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } } }
+        });
+
+        // Priorities chart
+        makeChart("chartPriorities", {
+          type: "bar",
+          data: {
+            labels: ["PowerPoint", "Research", "Applied AI"],
+            datasets: [{ label: "Ranked #1", data: [prioCounts.powerpoint, prioCounts.research, prioCounts.ai], backgroundColor: ["#0f3d3e", "#b68938", "#2d6a6c"], borderRadius: 7 }]
+          },
+          options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+        });
+
+        // Section averages
+        const avgBasics = avg(rows.flatMap(r => BASICS_META.map(([k]) => num(r[k]))));
+        const avgOffice = avg(rows.flatMap(r => OFFICE_META.map(([k]) => num(r[k]))));
+        const avgDB = avg(rows.flatMap(r => DB_META.map(([k]) => num(r[k]))));
+        makeChart("chartSections", {
+          type: "bar",
+          data: {
+            labels: ["Basics", "Word / PPT", "Databases"],
+            datasets: [{ data: [+avgBasics.toFixed(2), +avgOffice.toFixed(2), +avgDB.toFixed(2)], backgroundColor: [barColor(avgBasics), barColor(avgOffice), barColor(avgDB)], borderRadius: 7 }]
+          },
+          options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 4 } } }
+        });
+
+        // Objective checks
+        const objData = OBJ_CHECKS.map(([k, ans, label]) => ({
+          label,
+          val: pct(rows.filter(r => r[k] === ans).length, n)
+        }));
+        makeChart("chartObjective", {
+          type: "bar",
+          data: {
+            labels: objData.map(d => d.label),
+            datasets: [{ label: "% Correct", data: objData.map(d => d.val), backgroundColor: objData.map(d => d.val < 50 ? "#b42318" : d.val < 75 ? "#d97706" : "#0f3d3e"), borderRadius: 6 }]
+          },
+          options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 100, ticks: { callback: v => v + "%" } } } }
+        });
+
+        // Skills & Gaps horizontal
+        const officeSkills = [...BASICS_META, ...OFFICE_META].map(([k, label]) => ({
+          label, val: +avg(rows.map(r => num(r[k]))).toFixed(2)
+        })).sort((a, b) => a.val - b.val);
+        makeChart("chartSkillsOffice", {
+          type: "bar",
+          data: {
+            labels: officeSkills.map(d => d.label),
+            datasets: [{ data: officeSkills.map(d => d.val), backgroundColor: officeSkills.map(d => barColor(d.val)), borderRadius: 5 }]
+          },
+          options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { min: 0, max: 4 } } }
+        });
+
+        const dbSkills = DB_META.map(([k, label]) => ({
+          label, val: +avg(rows.map(r => num(r[k]))).toFixed(2)
+        })).sort((a, b) => a.val - b.val);
+        makeChart("chartSkillsDB", {
+          type: "bar",
+          data: {
+            labels: dbSkills.map(d => d.label),
+            datasets: [{ data: dbSkills.map(d => d.val), backgroundColor: dbSkills.map(d => barColor(d.val)), borderRadius: 5 }]
+          },
+          options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { min: 0, max: 4 } } }
+        });
+
+        // Access & AI helpers
+        function countSingle(field, map) {
+          const out = {};
+          Object.keys(map).forEach(k => out[k] = 0);
+          rows.forEach(r => { if (out[r[field]] !== undefined) out[r[field]]++; });
+          return { labels: Object.values(map), data: Object.keys(map).map(k => out[k]) };
+        }
+        function countMulti(field, map) {
+          const out = {};
+          Object.keys(map).forEach(k => out[k] = 0);
+          rows.forEach(r => splitMulti(r[field]).forEach(v => { if (out[v] !== undefined) out[v]++; }));
+          return { labels: Object.values(map), data: Object.keys(map).map(k => out[k]) };
+        }
+
+        const devC = countMulti("devices", { laptop: "Laptop", desktop: "Desktop", smartphone: "Smartphone only", tablet: "Tablet", none: "No PC" });
+        makeChart("chartDevices", { type: "bar", data: { labels: devC.labels, datasets: [{ data: devC.data, backgroundColor: "#0f3d3e", borderRadius: 5 }] }, options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { precision: 0 } } } } });
+
+        const netC = countSingle("internet", { good: "Good (Wi-Fi)", medium: "Medium (4G/5G)", poor: "Poor" });
+        makeChart("chartInternet", { type: "doughnut", data: { labels: netC.labels, datasets: [{ data: netC.data, backgroundColor: ["#0f3d3e", "#d97706", "#b42318"] }] }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 11 } } } } });
+
+        const langC = countSingle("interface_lang", { ar: "Arabic", fr: "French", en: "English", es: "Spanish" });
+        makeChart("chartLang", { type: "doughnut", data: { labels: langC.labels, datasets: [{ data: langC.data, backgroundColor: ["#0f3d3e", "#b68938", "#2d6a6c", "#8b5cf6"] }] }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 11 } } } } });
+
+        const aiFreqC = countSingle("q17_ai_frequency", { never: "Never", curious: "1–2 times", sometimes: "Sometimes", regularly: "Regularly" });
+        makeChart("chartAiFreq", { type: "bar", data: { labels: aiFreqC.labels, datasets: [{ data: aiFreqC.data, backgroundColor: "#2d6a6c", borderRadius: 6 }] }, options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { precision: 0 } } } } });
+
+        const pptC = countSingle("q9_ppt_experience", { many: "Many times", few: "1–2 times", never: "Never" });
+        makeChart("chartPptExp", { type: "bar", data: { labels: pptC.labels, datasets: [{ data: pptC.data, backgroundColor: "#b68938", borderRadius: 6 }] }, options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { precision: 0 } } } } });
+
+        const aiToolsC = countMulti("q18_ai_tools", { ChatGPT: "ChatGPT", Gemini: "Gemini", Claude: "Claude", Copilot: "Copilot", Perplexity: "Perplexity", NotebookLM: "NotebookLM", Translate: "DeepL/Translate", Elicit: "Elicit", none: "None" });
+        makeChart("chartAiTools", { type: "bar", data: { labels: aiToolsC.labels, datasets: [{ data: aiToolsC.data, backgroundColor: "#0f3d3e", borderRadius: 5 }] }, options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { precision: 0 } } } } });
+
+        const aiTasksC = countMulti("q19_ai_tasks", { summarize: "Summarize", translate: "Translate", outline: "Outline / Plan", proofread: "Proofread", find_refs: "Find References", none: "None" });
+        makeChart("chartAiTasks", { type: "bar", data: { labels: aiTasksC.labels, datasets: [{ data: aiTasksC.data, backgroundColor: "#b68938", borderRadius: 5 }] }, options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { precision: 0 } } } } });
+
+        // Actionable insights
+        const allSkills = [...officeSkills, ...dbSkills].sort((a, b) => a.val - b.val);
+        const weakest3 = allSkills.slice(0, 3).map(s => `<strong>${s.label}</strong> (${s.val}/4)`).join(", ");
+        const weakestObj = [...objData].sort((a, b) => a.val - b.val)[0];
+        const insights = [];
+        if (pct(phoneOnly, n) >= 25) {
+          insights.push({ cls: "danger", html: `<strong>Hardware alert:</strong> ${pct(phoneOnly, n)}% of students (${phoneOnly}/${n}) do not have a personal PC/laptop. Plan paired lab work, Room 22 projector demos, or mobile-friendly alternatives (Google Docs/Slides/Drive).` });
+        } else {
+          insights.push({ cls: "good", html: `<strong>Good PC coverage:</strong> ${pct(pcCount, n)}% of students have a laptop or desktop.` });
+        }
+        if (pct(hallucOk, n) < 60) {
+          insights.push({ cls: "warn", html: `<strong>AI hallucination risk:</strong> Only ${pct(hallucOk, n)}% recognized that LLMs fabricate historical citations (Q20). Make citation verification a core hands-on exercise in Module 3.` });
+        }
+        insights.push({ cls: "", html: `<strong>Biggest skill gaps:</strong> ${weakest3}.` });
+        insights.push({ cls: "", html: `<strong>Lowest objective check:</strong> <strong>${weakestObj.label}</strong> (${weakestObj.val}% correct).` });
+        if (prof.A >= n * 0.35) {
+          insights.push({ cls: "warn", html: `<strong>Pacing recommendation:</strong> ${prof.A} students (${pct(prof.A, n)}%) are Profile A (Foundational). Dedicate <strong>1–2 early sessions</strong> to Module 0 (file management, PDFs, Arabic Word basics) before diving into databases and AI.` });
+        } else {
+          insights.push({ cls: "", html: `<strong>Pacing recommendation:</strong> Most students are Profile B/C (${prof.B + prof.C}/${n}). You can keep Module 0 to a brief 30–45 min refresher and invest more sessions in <strong>${PILLAR_LABELS[topPrio[0]]}</strong>.` });
+        }
+        document.getElementById("insightsList").innerHTML = insights.map(i => `<li class="${i.cls}">${i.html}</li>`).join("");
+
+        renderStudentsTable();
+        renderFeedback();
+      }
+
+      function renderStudentsTable() {
+        const q = (document.getElementById("searchInput").value || "").toLowerCase();
+        const pf = document.getElementById("profileFilter").value;
+        const filtered = rows.filter(r => {
+          const name = String(r.full_name || "Anonymous").toLowerCase();
+          const id = String(r.submission_id || "").toLowerCase();
+          if (q && !name.includes(q) && !id.includes(q)) return false;
+          if (pf && profileOf(r) !== pf) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById("studentsTbody");
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">No matching students.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered.map((r, idx) => {
+          const p = profileOf(r);
+          const s = scoreOf(r);
+          const devs = splitMulti(r.devices).join(", ") || "—";
+          const dt = r.timestamp ? new Date(r.timestamp).toLocaleString([], { dateStyle: "short", timeStyle: "short" }) : "—";
+          return `<tr data-idx="${rows.indexOf(r)}">
+            <td class="ar" style="font-weight:700;text-align:left;">${escapeHtml(r.full_name || "Anonymous")}</td>
+            <td><span class="pill pill-${p}">Profile ${p}</span></td>
+            <td><strong>${s}</strong> / 8</td>
+            <td>${escapeHtml(devs)}</td>
+            <td>${PILLAR_LABELS[r.q22_priority_1] || "—"}</td>
+            <td style="color:var(--muted);font-size:0.78rem;">${dt}</td>
+          </tr>`;
+        }).join("");
+
+        tbody.querySelectorAll("tr").forEach(tr => {
+          tr.addEventListener("click", () => openDetail(rows[Number(tr.dataset.idx)]));
+        });
+      }
+
+      function renderFeedback() {
+        const diffs = rows.filter(r => String(r.q23_biggest_difficulty || "").trim());
+        const desires = rows.filter(r => String(r.q24_desired_skill || "").trim());
+        document.getElementById("fbDifficulties").innerHTML = diffs.length
+          ? diffs.map(r => `<div class="fb-item">${escapeHtml(r.q23_biggest_difficulty)}<div class="fb-meta">${escapeHtml(r.full_name || "Anonymous")} • Profile ${profileOf(r)}</div></div>`).join("")
+          : '<p style="color:var(--muted);font-size:0.84rem;">No comments submitted yet.</p>';
+        document.getElementById("fbDesired").innerHTML = desires.length
+          ? desires.map(r => `<div class="fb-item">${escapeHtml(r.q24_desired_skill)}<div class="fb-meta">${escapeHtml(r.full_name || "Anonymous")} • Profile ${profileOf(r)}</div></div>`).join("")
+          : '<p style="color:var(--muted);font-size:0.84rem;">No suggestions submitted yet.</p>';
+      }
+
+      function openDetail(r) {
+        document.getElementById("detailTitle").textContent = `${r.full_name || "Anonymous"} — Profile ${profileOf(r)} (${scoreOf(r)}/8)`;
+        const checks = OBJ_CHECKS.map(([k, ans, label]) => {
+          const ok = r[k] === ans;
+          return `<div>${ok ? "✅" : "❌"} <strong>${label}:</strong> ${escapeHtml(r[k] || "—")}</div>`;
+        }).join("");
+        document.getElementById("detailBody").innerHTML = `
+          <div><strong>ID:</strong> ${escapeHtml(r.submission_id || "—")} • <strong>Devices:</strong> ${escapeHtml(splitMulti(r.devices).join(", "))} • <strong>OS:</strong> ${escapeHtml(r.os || "—")} • <strong>Internet:</strong> ${escapeHtml(r.internet || "—")} • <strong>Lang:</strong> ${escapeHtml(r.interface_lang || "—")}</div>
+          <div><strong>Priorities:</strong> 1. ${PILLAR_LABELS[r.q22_priority_1] || "—"} → 2. ${PILLAR_LABELS[r.q22_priority_2] || "—"} → 3. ${PILLAR_LABELS[r.q22_priority_3] || "—"}</div>
+          <div><strong>AI Freq:</strong> ${escapeHtml(r.q17_ai_frequency || "—")} • <strong>Tools:</strong> ${escapeHtml(splitMulti(r.q18_ai_tools).join(", ") || "—")}</div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">${checks}</div>
+          ${r.q23_biggest_difficulty ? `<div class="fb-item" style="margin-top:6px;"><strong>الصعوبة:</strong> ${escapeHtml(r.q23_biggest_difficulty)}</div>` : ""}
+          ${r.q24_desired_skill ? `<div class="fb-item"><strong>مهارة مطلوبة:</strong> ${escapeHtml(r.q24_desired_skill)}</div>` : ""}
+        `;
+        document.getElementById("detailModal").classList.add("open");
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      document.getElementById("searchInput").addEventListener("input", renderStudentsTable);
+      document.getElementById("profileFilter").addEventListener("change", renderStudentsTable);
+      document.getElementById("detailClose").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+
+      // Status pill
+      function setStatus(mode, text) {
+        const pill = document.getElementById("statusPill");
+        pill.className = "status-pill " + mode;
+        document.getElementById("statusText").textContent = text;
+      }
+
+      // Fetch live data
+      async function fetchLive() {
+        isDemo = false;
+        if (!settings.scriptUrl || !settings.key) {
+          const local = JSON.parse(localStorage.getItem(LOCAL_SUB_KEY) || "[]");
+          rows = local;
+          setStatus("", local.length ? `Local Preview (${local.length})` : "Not connected");
+          renderAll();
+          return;
+        }
+        setStatus("", "Loading...");
+        try {
+          const url = `${settings.scriptUrl}?key=${encodeURIComponent(settings.key)}`;
+          const res = await fetch(url);
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || "Unauthorized or error");
+          rows = json.rows || [];
+          setStatus("live", `Live: ${rows.length} rows`);
+          renderAll();
+          toast(`Loaded ${rows.length} response(s) from Google Sheets.`);
+        } catch (err) {
+          console.error(err);
+          setStatus("", "Connection error");
+          toast("Failed to fetch: " + err.message);
+        }
+      }
+
+      // Realistic demo data (22 Moroccan Master's History students)
+      function generateDemoData() {
+        const names = [
+          "يوسف بنعلي", "سلمى الإدريسي", "أمين التطواني", "فاطمة الزهراء المرابط", "حمزة الشاوي",
+          "خديجة البقالي", "عمر الريسوني", "مريم الخطيب", "زكرياء العلوي", "نادية السوسي",
+          "طارق الحداد", "إيمان الفاسي", "بلال الزياتي", "حفصة بنجلون", "أيوب الدكالي",
+          "شيماء الصقلي", "المهدي العمراني", "هاجر المنصوري", "سفيان البوعناني", "زينب الطنجي",
+          "إسماعيل القباج", "لبنى الشريف"
+        ];
+        const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+        const clamp = v => Math.max(1, Math.min(4, Math.round(v)));
+        const diffs = [
+          "تنسيق الحواشي السفلية والفهرس التلقائي في Word",
+          "صعوبة إيجاد مراجع إسبانية وفرنسية بصيغة PDF",
+          "ضعف صبيب الأنترنت أحياناً في المنزل",
+          "لا أتوفر على حاسوب محمول شخصي وأعتمد على الهاتف",
+          "عدم معرفة كيفية التمييز بين المصادر الموثوقة والمزيفة",
+          "تصميم شرائح PowerPoint جذابة بدون نصوص كثيرة",
+          ""
+        ];
+        const desires = [
+          "تنظيم المراجع باستخدام Zotero",
+          "تصميم خرائط تاريخية وخطوط زمنية",
+          "استعمال الذكاء الاصطناعي لترجمة نصوص إسبانية",
+          "تنسيق رسالة الماستر بشكل احترافي",
+          "البحث في Dialnet وGallica",
+          "NotebookLM لتلخيص المقالات الطويلة",
+          ""
+        ];
+
+        return names.map((name, i) => {
+          const tier = i < 7 ? 0 : i < 17 ? 1 : 2; // 7 A-ish, 10 B-ish, 5 C-ish
+          const hasLaptop = tier === 0 ? Math.random() < 0.35 : tier === 1 ? Math.random() < 0.8 : true;
+          const devices = hasLaptop ? ["laptop"] : ["smartphone"];
+          if (tier === 0 && !hasLaptop && Math.random() < 0.4) devices.push("none");
+
+          const r = {
+            submission_id: `DEMO-${String(i + 1).padStart(3, "0")}`,
+            timestamp: new Date(Date.now() - (22 - i) * 3600000).toISOString(),
+            full_name: name,
+            devices: devices.join(" | "),
+            os: hasLaptop ? (tier === 2 && Math.random() < 0.25 ? "macOS" : "Windows") : "unknown",
+            internet: tier === 0 ? pick(["medium", "poor"]) : tier === 1 ? pick(["good", "medium"]) : "good",
+            interface_lang: pick(["ar", "ar", "fr", "fr", "en", "es"]),
+            prior_training: tier === 0 ? "none" : tier === 1 ? pick(["limited", "none"]) : pick(["regular", "limited"]),
+            basics_folders: clamp(2 + tier + (Math.random() - 0.5)),
+            basics_shortcuts: clamp(1.8 + tier + (Math.random() - 0.5)),
+            basics_cloud: clamp(1.2 + tier * 0.9 + (Math.random() - 0.5)),
+            basics_zip: clamp(1.3 + tier * 0.8 + (Math.random() - 0.5)),
+            basics_email: clamp(2.1 + tier * 0.8 + (Math.random() - 0.5)),
+            basics_transfer: clamp(2.3 + tier * 0.7 + (Math.random() - 0.5)),
+            office_word_rtl: clamp(2.2 + tier * 0.8 + (Math.random() - 0.5)),
+            office_word_footnotes: clamp(1.4 + tier * 0.8 + (Math.random() - 0.5)),
+            office_word_toc: clamp(1.2 + tier * 0.7 + (Math.random() - 0.5)),
+            office_word_media: clamp(1.8 + tier * 0.8 + (Math.random() - 0.5)),
+            office_ppt_create: clamp(1.5 + tier * 0.9 + (Math.random() - 0.5)),
+            office_ppt_design: clamp(1.3 + tier * 0.8 + (Math.random() - 0.5)),
+            office_ppt_anim: clamp(1.2 + tier * 0.8 + (Math.random() - 0.5)),
+            office_ppt_present: clamp(1.4 + tier * 0.8 + (Math.random() - 0.5)),
+            q9_ppt_experience: tier === 0 ? "never" : tier === 1 ? "few" : "many",
+            q10_other_ppt_tools: tier === 2 ? "Canva | Google Slides" : tier === 1 ? pick(["Canva", "none"]) : "none",
+            q12_search_habits: tier === 0 ? "google | wikipedia" : tier === 1 ? "google | scholar | ai" : "scholar | databases | ai",
+            db_scholar: clamp(1.5 + tier * 0.9),
+            db_toubkal: clamp(1.3 + tier * 0.7),
+            db_shamela: clamp(2.0 + tier * 0.6),
+            db_mandumah: clamp(1.4 + tier * 0.6),
+            db_gallica: clamp(1.1 + tier * 0.6),
+            db_dialnet: clamp(1.0 + tier * 0.5),
+            db_jstor: clamp(1.2 + tier * 0.7),
+            db_academia: clamp(1.7 + tier * 0.8),
+            db_zotero: clamp(1.0 + tier * 0.4),
+            q7_word_ext: Math.random() < (0.4 + tier * 0.3) ? ".docx" : ".pdf",
+            q8_send_format: Math.random() < (0.55 + tier * 0.22) ? ".pdf" : ".docx",
+            q11_slide_best_practice: Math.random() < (0.65 + tier * 0.15) ? "concise" : "paragraphs",
+            q14_exact_phrase: Math.random() < (0.25 + tier * 0.3) ? "quotes" : "plain",
+            q15_pdf_operator: Math.random() < (0.15 + tier * 0.32) ? "filetype:pdf" : "only:pdf",
+            q16_wikipedia: Math.random() < (0.6 + tier * 0.18) ? "starting_point" : "always",
+            q17_ai_frequency: tier === 0 ? pick(["never", "curious"]) : tier === 1 ? pick(["curious", "sometimes"]) : "regularly",
+            q18_ai_tools: tier === 0 ? pick(["none", "ChatGPT"]) : tier === 1 ? "ChatGPT | Translate" : "ChatGPT | Gemini | Translate | NotebookLM",
+            q19_ai_tasks: tier === 0 ? "none" : tier === 1 ? "summarize | translate | find_refs" : "summarize | translate | outline | proofread",
+            q20_ai_hallucination: Math.random() < (0.2 + tier * 0.32) ? "verify" : "trust",
+            q21_ai_ethics: Math.random() < (0.55 + tier * 0.2) ? "ethical" : "copy_paste",
+            q23_biggest_difficulty: diffs[i % diffs.length],
+            q24_desired_skill: desires[(i + 2) % desires.length]
+          };
+          const order = pick([
+            ["research", "ai", "powerpoint"],
+            ["research", "powerpoint", "ai"],
+            ["ai", "research", "powerpoint"],
+            ["powerpoint", "research", "ai"]
+          ]);
+          r.q22_priority_1 = order[0]; r.q22_priority_2 = order[1]; r.q22_priority_3 = order[2];
+          r.objective_score = scoreOf(r);
+          r.profile = profileOf(r);
+          return r;
+        });
+      }
+
+      function toggleDemo() {
+        isDemo = !isDemo;
+        if (isDemo) {
+          rows = generateDemoData();
+          setStatus("demo", "Demo Data (22)");
+          renderAll();
+          toast("Loaded 22 realistic sample responses.");
+        } else {
+          fetchLive();
+        }
+      }
+      document.getElementById("demoBtn").addEventListener("click", toggleDemo);
+      document.getElementById("bannerDemoBtn").addEventListener("click", toggleDemo);
+      document.getElementById("refreshBtn").addEventListener("click", fetchLive);
+
+      // Export CSV (UTF-8 BOM for Arabic in Excel)
+      document.getElementById("csvBtn").addEventListener("click", () => {
+        if (!rows.length) return toast("No data to export.");
+        const cols = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
+        const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `diagnostic-andalus-${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+      });
+
+      // Copy Step 2 Summary (for pasting back to AI to generate tailored syllabus)
+      document.getElementById("summaryBtn").addEventListener("click", async () => {
+        if (!rows.length) return toast("No data to summarize.");
+        const n = rows.length;
+        const prof = { A: 0, B: 0, C: 0 };
+        rows.forEach(r => prof[profileOf(r)]++);
+        const pc = rows.filter(r => splitMulti(r.devices).some(d => d === "laptop" || d === "desktop")).length;
+        const prio = { powerpoint: 0, research: 0, ai: 0 };
+        rows.forEach(r => { if (prio[r.q22_priority_1] !== undefined) prio[r.q22_priority_1]++; });
+        const allSkills = [...BASICS_META, ...OFFICE_META, ...DB_META].map(([k, l]) => `${l}: ${avg(rows.map(r => num(r[k]))).toFixed(1)}/4`);
+        const objLines = OBJ_CHECKS.map(([k, ans, l]) => `${l}: ${pct(rows.filter(r => r[k] === ans).length, n)}%`);
+        const diffs = rows.map(r => r.q23_biggest_difficulty).filter(Boolean).slice(0, 10);
+        const desires = rows.map(r => r.q24_desired_skill).filter(Boolean).slice(0, 10);
+
+        const md = [
+          `## Diagnostic Results Summary (n = ${n})`,
+          `- **Avg Objective Score:** ${avg(rows.map(scoreOf)).toFixed(2)} / 8`,
+          `- **Profiles:** A (Foundational): ${prof.A} (${pct(prof.A,n)}%), B (Developing): ${prof.B} (${pct(prof.B,n)}%), C (Intermediate+): ${prof.C} (${pct(prof.C,n)}%)`,
+          `- **PC/Laptop Access:** ${pc}/${n} (${pct(pc,n)}%)`,
+          `- **Top Priority (#1 votes):** Research: ${prio.research}, Applied AI: ${prio.ai}, PowerPoint: ${prio.powerpoint}`,
+          `- **Objective Check Accuracy:** ${objLines.join(" | ")}`,
+          `- **Self-Rating Averages (1–4):** ${allSkills.join(" | ")}`,
+          diffs.length ? `- **Sample Difficulties (Q23):** ${diffs.join(" ; ")}` : "",
+          desires.length ? `- **Sample Requested Skills (Q24):** ${desires.join(" ; ")}` : ""
+        ].filter(Boolean).join("\n");
+
+        await navigator.clipboard.writeText(md);
+        toast("Step 2 Markdown summary copied to clipboard!");
+      });
+
+      // QR Code
+      const qrInput = document.getElementById("qrUrlInput");
+      const qrContainer = document.getElementById("qrContainer");
+      const qrProjector = document.getElementById("qrProjector");
+
+      function renderQR(url) {
+        const target = (url || "").trim();
+        qrContainer.innerHTML = "";
+        qrProjector.innerHTML = "";
+        document.getElementById("fileWarn").classList.toggle("hidden", !target || target.startsWith("http"));
+        if (!target) {
+          qrContainer.innerHTML = '<div style="width:220px;height:220px;display:grid;place-items:center;color:var(--muted);font-size:0.84rem;padding:16px;">Paste your hosted index.html URL to generate QR</div>';
+          document.getElementById("qrUrlCaption").textContent = "";
+          return;
+        }
+        new QRCode(qrContainer, { text: target, width: 220, height: 220, colorDark: "#0f3d3e", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+        new QRCode(qrProjector, { text: target, width: 340, height: 340, colorDark: "#0f3d3e", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+        document.getElementById("qrUrlCaption").textContent = target;
+        document.getElementById("projectorUrl").textContent = target;
+      }
+
+      qrInput.value = settings.formUrl;
+      renderQR(settings.formUrl);
+
+      document.getElementById("qrUpdateBtn").addEventListener("click", () => {
+        settings.formUrl = qrInput.value.trim();
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        renderQR(settings.formUrl);
+        toast("QR code updated.");
+      });
+      document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+        if (!settings.formUrl) return toast("Enter a URL first.");
+        await navigator.clipboard.writeText(settings.formUrl);
+        toast("Student form link copied!");
+      });
+      document.getElementById("downloadQrBtn").addEventListener("click", () => {
+        const canvas = qrContainer.querySelector("canvas");
+        const img = qrContainer.querySelector("img");
+        const src = canvas ? canvas.toDataURL("image/png") : (img ? img.src : null);
+        if (!src) return toast("Generate a QR code first.");
+        const a = document.createElement("a");
+        a.href = src;
+        a.download = "qr-diagnostic-andalus.png";
+        a.click();
+      });
+
+      const proj = document.getElementById("projectorOverlay");
+      document.getElementById("projectorBtn").addEventListener("click", () => {
+        if (!settings.formUrl) return toast("Enter a hosted URL first.");
+        proj.classList.add("open");
+      });
+      document.getElementById("projectorCloseBtn").addEventListener("click", () => proj.classList.remove("open"));
+      document.addEventListener("keydown", e => { if (e.key === "Escape") proj.classList.remove("open"); });
+
+      // Settings modal
+      const sModal = document.getElementById("settingsModal");
+      document.getElementById("settingsBtn").addEventListener("click", () => {
+        document.getElementById("cfgScriptUrl").value = settings.scriptUrl;
+        document.getElementById("cfgKey").value = settings.key;
+        document.getElementById("cfgFormUrl").value = settings.formUrl;
+        sModal.classList.add("open");
+      });
+      document.getElementById("settingsCancel").addEventListener("click", () => sModal.classList.remove("open"));
+      document.getElementById("settingsSave").addEventListener("click", () => {
+        settings.scriptUrl = document.getElementById("cfgScriptUrl").value.trim();
+        settings.key = document.getElementById("cfgKey").value.trim();
+        settings.formUrl = document.getElementById("cfgFormUrl").value.trim();
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        qrInput.value = settings.formUrl;
+        renderQR(settings.formUrl);
+        sModal.classList.remove("open");
+        fetchLive();
+      });
+
+      // Init
+      fetchLive();
+    })();
+  </script>
+</body>
+</html>
