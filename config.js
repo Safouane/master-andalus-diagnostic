@@ -14,7 +14,7 @@ window.DIAG_CONFIG = {
   STUDENT_FORM_URL: "",
 
   // Course metadata displayed across pages
-  COURSE_TITLE_AR: "المعلوميات والأدوات الرقمية في البحث التاريخي",
+  COURSE_TITLE_AR: "التكنولوجيا الحديثة في الاشتغال على تاريخ المغرب والأندلس",
   PROGRAM_AR: "ماستر المغرب والأندلس: التاريخ وامتداداته",
   FACULTY_AR: "كلية الآداب والعلوم الإنسانية – تطوان",
   UNIVERSITY_AR: "جامعة عبد المالك السعدي",
