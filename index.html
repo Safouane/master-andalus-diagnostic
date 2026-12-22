@@ -336,8 +336,12 @@
       font-weight: 600;
       color: var(--primary);
     }
+    .opt-text {
+      flex: 1;
+      min-width: 0;
+    }
 
-    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline; }
     code.term {
       direction: ltr;
       unicode-bidi: isolate;
@@ -617,8 +621,8 @@
         <div class="card" data-required="sex">
           <span class="q-label">2. الجنس <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
-            <label class="opt"><input type="radio" name="sex" value="male" /> ذكر</label>
-            <label class="opt"><input type="radio" name="sex" value="female" /> أنثى</label>
+            <label class="opt"><input type="radio" name="sex" value="male" /><span class="opt-text">ذكر</span></label>
+            <label class="opt"><input type="radio" name="sex" value="female" /><span class="opt-text">أنثى</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -626,11 +630,11 @@
         <div class="card" data-required-group="devices">
           <span class="q-label">3. ما هي الأجهزة التي تتوفر عليها حالياً وتستعملها في دراستك؟ <span class="req">*</span> <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options">
-            <label class="opt"><input type="checkbox" name="devices" value="laptop" /> حاسوب محمول (<span class="ltr">Laptop / PC portable</span>) شخصي</label>
-            <label class="opt"><input type="checkbox" name="devices" value="desktop" /> حاسوب مكتبي (<span class="ltr">PC de bureau</span>) شخصي أو عائلي</label>
-            <label class="opt"><input type="checkbox" name="devices" value="smartphone" /> هاتف ذكي (<span class="ltr">Smartphone</span>) فقط</label>
-            <label class="opt"><input type="checkbox" name="devices" value="tablet" /> لوحة إلكترونية (<span class="ltr">Tablette</span>)</label>
-            <label class="opt"><input type="checkbox" name="devices" value="none" /> لا أتوفر على حاسوب شخصي، وأعتمد على قاعة الكلية أو مقهى الأنترنت</label>
+            <label class="opt"><input type="checkbox" name="devices" value="laptop" /><span class="opt-text">حاسوب محمول (<span class="ltr">Laptop / PC portable</span>) شخصي</span></label>
+            <label class="opt"><input type="checkbox" name="devices" value="desktop" /><span class="opt-text">حاسوب مكتبي (<span class="ltr">PC de bureau</span>) شخصي أو عائلي</span></label>
+            <label class="opt"><input type="checkbox" name="devices" value="smartphone" /><span class="opt-text">هاتف ذكي (<span class="ltr">Smartphone</span>) فقط</span></label>
+            <label class="opt"><input type="checkbox" name="devices" value="tablet" /><span class="opt-text">لوحة إلكترونية (<span class="ltr">Tablette</span>)</span></label>
+            <label class="opt"><input type="checkbox" name="devices" value="none" /><span class="opt-text">لا أتوفر على حاسوب شخصي، وأعتمد على قاعة الكلية أو مقهى الأنترنت</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة على الأقل.</div>
         </div>
@@ -638,10 +642,10 @@
         <div class="card" data-required="os">
           <span class="q-label">4. ما هو نظام التشغيل (<span class="ltr">Système d'exploitation</span>) الذي اعتدت العمل عليه؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
-            <label class="opt"><input type="radio" name="os" value="Windows" /> <span class="ltr">Windows</span></label>
-            <label class="opt"><input type="radio" name="os" value="macOS" /> <span class="ltr">macOS</span></label>
-            <label class="opt"><input type="radio" name="os" value="Linux" /> <span class="ltr">Linux</span></label>
-            <label class="opt"><input type="radio" name="os" value="unknown" /> لا أعرف</label>
+            <label class="opt"><input type="radio" name="os" value="Windows" /><span class="opt-text"><span class="ltr">Windows</span></span></label>
+            <label class="opt"><input type="radio" name="os" value="macOS" /><span class="opt-text"><span class="ltr">macOS</span></span></label>
+            <label class="opt"><input type="radio" name="os" value="Linux" /><span class="opt-text"><span class="ltr">Linux</span></span></label>
+            <label class="opt"><input type="radio" name="os" value="unknown" /><span class="opt-text">لا أعرف</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -649,9 +653,9 @@
         <div class="card" data-required="internet">
           <span class="q-label">5. كيف تقيّم جودة اتصالك بالأنترنت خارج الكلية؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
-            <label class="opt"><input type="radio" name="internet" value="good" /> جيد ومستقر (<span class="ltr">Wi-Fi / Fibre / ADSL</span>)</label>
-            <label class="opt"><input type="radio" name="internet" value="medium" /> متوسط أو محدود (تعبئة الهاتف <span class="ltr">4G/5G</span> فقط)</label>
-            <label class="opt"><input type="radio" name="internet" value="poor" /> ضعيف أو غير متوفر بانتظام</label>
+            <label class="opt"><input type="radio" name="internet" value="good" /><span class="opt-text">جيد ومستقر (<span class="ltr">Wi-Fi / Fibre / ADSL</span>)</span></label>
+            <label class="opt"><input type="radio" name="internet" value="medium" /><span class="opt-text">متوسط أو محدود (تعبئة الهاتف <span class="ltr">4G/5G</span> فقط)</span></label>
+            <label class="opt"><input type="radio" name="internet" value="poor" /><span class="opt-text">ضعيف أو غير متوفر بانتظام</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -659,10 +663,10 @@
         <div class="card" data-required="interface_lang">
           <span class="q-label">6. بأي لغة تفضّل التعامل مع واجهات البرامج والحاسوب؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
-            <label class="opt"><input type="radio" name="interface_lang" value="ar" /> العربية</label>
-            <label class="opt"><input type="radio" name="interface_lang" value="fr" /> الفرنسية</label>
-            <label class="opt"><input type="radio" name="interface_lang" value="en" /> الإنجليزية</label>
-            <label class="opt"><input type="radio" name="interface_lang" value="es" /> الإسبانية</label>
+            <label class="opt"><input type="radio" name="interface_lang" value="ar" /><span class="opt-text">العربية</span></label>
+            <label class="opt"><input type="radio" name="interface_lang" value="fr" /><span class="opt-text">الفرنسية</span></label>
+            <label class="opt"><input type="radio" name="interface_lang" value="en" /><span class="opt-text">الإنجليزية</span></label>
+            <label class="opt"><input type="radio" name="interface_lang" value="es" /><span class="opt-text">الإسبانية</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -670,9 +674,9 @@
         <div class="card" data-required="prior_training">
           <span class="q-label">7. هل سبق لك أن تلقيت تكويناً (جامعياً أو ذاتياً أو في مركز خاص) في المعلوميات أو المكتبيات (<span class="ltr">Bureautique</span>)؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
-            <label class="opt"><input type="radio" name="prior_training" value="regular" /> نعم، بشكل منتظم</label>
-            <label class="opt"><input type="radio" name="prior_training" value="limited" /> نعم، بشكل محدود</label>
-            <label class="opt"><input type="radio" name="prior_training" value="none" /> لا، أبداً</label>
+            <label class="opt"><input type="radio" name="prior_training" value="regular" /><span class="opt-text">نعم، بشكل منتظم</span></label>
+            <label class="opt"><input type="radio" name="prior_training" value="limited" /><span class="opt-text">نعم، بشكل محدود</span></label>
+            <label class="opt"><input type="radio" name="prior_training" value="none" /><span class="opt-text">لا، أبداً</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -703,11 +707,11 @@
         <div class="card" data-required="q7_word_ext">
           <span class="q-label">8. أي من امتدادات الملفات التالية يمثل ملفاً نصياً قابلاً للتعديل في برنامج <span class="ltr">Word</span>؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
-            <label class="opt"><input type="radio" name="q7_word_ext" value=".pdf" /> <code class="term">.pdf</code></label>
-            <label class="opt"><input type="radio" name="q7_word_ext" value=".docx" /> <code class="term">.docx</code></label>
-            <label class="opt"><input type="radio" name="q7_word_ext" value=".pptx" /> <code class="term">.pptx</code></label>
-            <label class="opt"><input type="radio" name="q7_word_ext" value=".jpg" /> <code class="term">.jpg</code></label>
-            <label class="opt"><input type="radio" name="q7_word_ext" value="unknown" /> لا أعرف</label>
+            <label class="opt"><input type="radio" name="q7_word_ext" value=".pdf" /><span class="opt-text"><code class="term">.pdf</code></span></label>
+            <label class="opt"><input type="radio" name="q7_word_ext" value=".docx" /><span class="opt-text"><code class="term">.docx</code></span></label>
+            <label class="opt"><input type="radio" name="q7_word_ext" value=".pptx" /><span class="opt-text"><code class="term">.pptx</code></span></label>
+            <label class="opt"><input type="radio" name="q7_word_ext" value=".jpg" /><span class="opt-text"><code class="term">.jpg</code></span></label>
+            <label class="opt"><input type="radio" name="q7_word_ext" value="unknown" /><span class="opt-text">لا أعرف</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -715,11 +719,11 @@
         <div class="card" data-required="q8_send_format">
           <span class="q-label">9. إذا أردت إرسال بحثك النهائي أو عرضك إلى أستاذ عبر البريد الإلكتروني لضمان عدم تغيّر التنسيق أو الخطوط عند فتحه في حاسوب آخر، ما هي أفضل صيغة؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
-            <label class="opt"><input type="radio" name="q8_send_format" value=".docx" /> <code class="term">.docx</code></label>
-            <label class="opt"><input type="radio" name="q8_send_format" value=".txt" /> <code class="term">.txt</code></label>
-            <label class="opt"><input type="radio" name="q8_send_format" value=".pdf" /> <code class="term">.pdf</code></label>
-            <label class="opt"><input type="radio" name="q8_send_format" value=".png" /> <code class="term">.png</code></label>
-            <label class="opt"><input type="radio" name="q8_send_format" value="unknown" /> لا أعرف</label>
+            <label class="opt"><input type="radio" name="q8_send_format" value=".docx" /><span class="opt-text"><code class="term">.docx</code></span></label>
+            <label class="opt"><input type="radio" name="q8_send_format" value=".txt" /><span class="opt-text"><code class="term">.txt</code></span></label>
+            <label class="opt"><input type="radio" name="q8_send_format" value=".pdf" /><span class="opt-text"><code class="term">.pdf</code></span></label>
+            <label class="opt"><input type="radio" name="q8_send_format" value=".png" /><span class="opt-text"><code class="term">.png</code></span></label>
+            <label class="opt"><input type="radio" name="q8_send_format" value="unknown" /><span class="opt-text">لا أعرف</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -750,9 +754,9 @@
         <div class="card" data-required="q9_ppt_experience">
           <span class="q-label">10. هل سبق لك أن أعددت وقدمت عرضاً باستخدام <span class="ltr">PowerPoint</span> خلال مسار الإجازة أو في أنشطة أخرى؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
-            <label class="opt"><input type="radio" name="q9_ppt_experience" value="many" /> نعم، عدة مرات</label>
-            <label class="opt"><input type="radio" name="q9_ppt_experience" value="few" /> نعم، مرة أو مرتين</label>
-            <label class="opt"><input type="radio" name="q9_ppt_experience" value="never" /> لا، لم يسبق لي</label>
+            <label class="opt"><input type="radio" name="q9_ppt_experience" value="many" /><span class="opt-text">نعم، عدة مرات</span></label>
+            <label class="opt"><input type="radio" name="q9_ppt_experience" value="few" /><span class="opt-text">نعم، مرة أو مرتين</span></label>
+            <label class="opt"><input type="radio" name="q9_ppt_experience" value="never" /><span class="opt-text">لا، لم يسبق لي</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -760,10 +764,10 @@
         <div class="card">
           <span class="q-label">11. ما هي أدوات العروض التقديمية الأخرى التي تعرفها أو استعملتها؟ <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options two-col">
-            <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="Canva" /> <span class="ltr">Canva</span></label>
-            <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="Google Slides" /> <span class="ltr">Google Slides</span></label>
-            <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="Prezi" /> <span class="ltr">Prezi</span></label>
-            <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="none" /> لا أعرف غير <span class="ltr">PowerPoint</span></label>
+            <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="Canva" /><span class="opt-text"><span class="ltr">Canva</span></span></label>
+            <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="Google Slides" /><span class="opt-text"><span class="ltr">Google Slides</span></span></label>
+            <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="Prezi" /><span class="opt-text"><span class="ltr">Prezi</span></span></label>
+            <label class="opt"><input type="checkbox" name="q10_other_ppt_tools" value="none" /><span class="opt-text">لا أعرف غير <span class="ltr">PowerPoint</span></span></label>
           </div>
           <input type="text" name="q10_other_ppt_text" placeholder="أدوات أخرى (اختياري)..." style="margin-top:10px;" />
         </div>
@@ -771,10 +775,10 @@
         <div class="card" data-required="q11_slide_best_practice">
           <span class="q-label">12. أثناء إعداد شريحة (<span class="ltr">Slide</span>) في عرض تاريخي أكاديمي، ما هي الممارسة الأفضل؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
-            <label class="opt"><input type="radio" name="q11_slide_best_practice" value="paragraphs" /> نسخ فقرات كاملة من البحث في الشريحة لقراءتها حرفياً أمام الأستاذ والطلبة</label>
-            <label class="opt"><input type="radio" name="q11_slide_best_practice" value="concise" /> الاكتفاء بأفكار مركزة وعناوين واضحة مع دعمها بخريطة أو صورة أو خط زمني، وشرح التفاصيل شفهياً</label>
-            <label class="opt"><input type="radio" name="q11_slide_best_practice" value="decor" /> استخدام أكبر عدد ممكن من الألوان والخطوط والحركات لجذب الانتباه</label>
-            <label class="opt"><input type="radio" name="q11_slide_best_practice" value="unknown" /> لا أعرف</label>
+            <label class="opt"><input type="radio" name="q11_slide_best_practice" value="paragraphs" /><span class="opt-text">نسخ فقرات كاملة من البحث في الشريحة لقراءتها حرفياً أمام الأستاذ والطلبة</span></label>
+            <label class="opt"><input type="radio" name="q11_slide_best_practice" value="concise" /><span class="opt-text">الاكتفاء بأفكار مركزة وعناوين واضحة مع دعمها بخريطة أو صورة أو خط زمني، وشرح التفاصيل شفهياً</span></label>
+            <label class="opt"><input type="radio" name="q11_slide_best_practice" value="decor" /><span class="opt-text">استخدام أكبر عدد ممكن من الألوان والخطوط والحركات لجذب الانتباه</span></label>
+            <label class="opt"><input type="radio" name="q11_slide_best_practice" value="unknown" /><span class="opt-text">لا أعرف</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -793,12 +797,12 @@
         <div class="card" data-required-group="q12_search_habits">
           <span class="q-label">13. عند إعداد بحث في التاريخ (مثلاً حول المغرب والأندلس في العصر القديم)، ما هي الوسائل التي تعتمد عليها غالباً في بداية البحث؟ <span class="req">*</span> <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options">
-            <label class="opt"><input type="checkbox" name="q12_search_habits" value="google" /> البحث العام في <span class="ltr">Google</span></label>
-            <label class="opt"><input type="checkbox" name="q12_search_habits" value="wikipedia" /> ويكيبيديا (<span class="ltr">Wikipedia</span>)</label>
-            <label class="opt"><input type="checkbox" name="q12_search_habits" value="scholar" /> محركات البحث الأكاديمية (مثل <span class="ltr">Google Scholar</span>)</label>
-            <label class="opt"><input type="checkbox" name="q12_search_habits" value="databases" /> المكتبات الرقمية وقواعد البيانات العلمية</label>
-            <label class="opt"><input type="checkbox" name="q12_search_habits" value="library_only" /> المكتبة الورقية للكلية فقط</label>
-            <label class="opt"><input type="checkbox" name="q12_search_habits" value="ai" /> أدوات الذكاء الاصطناعي (مثل <span class="ltr">ChatGPT</span>)</label>
+            <label class="opt"><input type="checkbox" name="q12_search_habits" value="google" /><span class="opt-text">البحث العام في <span class="ltr">Google</span></span></label>
+            <label class="opt"><input type="checkbox" name="q12_search_habits" value="wikipedia" /><span class="opt-text">ويكيبيديا (<span class="ltr">Wikipedia</span>)</span></label>
+            <label class="opt"><input type="checkbox" name="q12_search_habits" value="scholar" /><span class="opt-text">محركات البحث الأكاديمية (مثل <span class="ltr">Google Scholar</span>)</span></label>
+            <label class="opt"><input type="checkbox" name="q12_search_habits" value="databases" /><span class="opt-text">المكتبات الرقمية وقواعد البيانات العلمية</span></label>
+            <label class="opt"><input type="checkbox" name="q12_search_habits" value="library_only" /><span class="opt-text">المكتبة الورقية للكلية فقط</span></label>
+            <label class="opt"><input type="checkbox" name="q12_search_habits" value="ai" /><span class="opt-text">أدوات الذكاء الاصطناعي (مثل <span class="ltr">ChatGPT</span>)</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة على الأقل.</div>
         </div>
@@ -818,10 +822,10 @@
         <div class="card" data-required="q14_exact_phrase">
           <span class="q-label">15. إذا أردت البحث في <span class="ltr">Google</span> عن العبارة الدقيقة <em>«موريتانيا الطنجية في العصر الروماني»</em> كما هي بالضبط، أي صيغة تستعمل؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
-            <label class="opt"><input type="radio" name="q14_exact_phrase" value="plain" /> موريتانيا الطنجية في العصر الروماني (بدون علامات)</label>
-            <label class="opt"><input type="radio" name="q14_exact_phrase" value="quotes" /> "موريتانيا الطنجية في العصر الروماني" (بين علامتي تنصيص)</label>
-            <label class="opt"><input type="radio" name="q14_exact_phrase" value="plus_minus" /> موريتانيا+الطنجية-الروماني</label>
-            <label class="opt"><input type="radio" name="q14_exact_phrase" value="unknown" /> لا أعرف</label>
+            <label class="opt"><input type="radio" name="q14_exact_phrase" value="plain" /><span class="opt-text">موريتانيا الطنجية في العصر الروماني (بدون علامات)</span></label>
+            <label class="opt"><input type="radio" name="q14_exact_phrase" value="quotes" /><span class="opt-text">"موريتانيا الطنجية في العصر الروماني" (بين علامتي تنصيص)</span></label>
+            <label class="opt"><input type="radio" name="q14_exact_phrase" value="plus_minus" /><span class="opt-text">موريتانيا+الطنجية-الروماني</span></label>
+            <label class="opt"><input type="radio" name="q14_exact_phrase" value="unknown" /><span class="opt-text">لا أعرف</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -829,10 +833,10 @@
         <div class="card" data-required="q15_pdf_operator">
           <span class="q-label">16. ما هو الرمز الذي يُضاف إلى عبارة البحث في <span class="ltr">Google</span> للحصول على ملفات بصيغة <code class="term">PDF</code> فقط (مثل مقالات أو كتب أو أطروحات)؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options two-col">
-            <label class="opt"><input type="radio" name="q15_pdf_operator" value="only:pdf" /> <code class="term">only:pdf</code></label>
-            <label class="opt"><input type="radio" name="q15_pdf_operator" value="filetype:pdf" /> <code class="term">filetype:pdf</code></label>
-            <label class="opt"><input type="radio" name="q15_pdf_operator" value="download:pdf" /> <code class="term">download:pdf</code></label>
-            <label class="opt"><input type="radio" name="q15_pdf_operator" value="unknown" /> لا أعرف</label>
+            <label class="opt"><input type="radio" name="q15_pdf_operator" value="only:pdf" /><span class="opt-text"><code class="term">only:pdf</code></span></label>
+            <label class="opt"><input type="radio" name="q15_pdf_operator" value="filetype:pdf" /><span class="opt-text"><code class="term">filetype:pdf</code></span></label>
+            <label class="opt"><input type="radio" name="q15_pdf_operator" value="download:pdf" /><span class="opt-text"><code class="term">download:pdf</code></span></label>
+            <label class="opt"><input type="radio" name="q15_pdf_operator" value="unknown" /><span class="opt-text">لا أعرف</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -840,9 +844,9 @@
         <div class="card" data-required="q16_wikipedia">
           <span class="q-label">17. في البحث الأكاديمي التاريخي، هل يُعتبر الاستشهاد بمقالة من ويكيبيديا (<span class="ltr">Wikipedia</span>) كمرجع علمي رئيسي أمراً مقبولاً؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
-            <label class="opt"><input type="radio" name="q16_wikipedia" value="always" /> نعم، دائماً</label>
-            <label class="opt"><input type="radio" name="q16_wikipedia" value="starting_point" /> لا، لكن يمكن استعمالها كنقطة انطلاق أولية للاطلاع على الفكرة العامة والمراجع المذكورة في أسفلها فقط</label>
-            <label class="opt"><input type="radio" name="q16_wikipedia" value="unknown" /> لا أعرف</label>
+            <label class="opt"><input type="radio" name="q16_wikipedia" value="always" /><span class="opt-text">نعم، دائماً</span></label>
+            <label class="opt"><input type="radio" name="q16_wikipedia" value="starting_point" /><span class="opt-text">لا، لكن يمكن استعمالها كنقطة انطلاق أولية للاطلاع على الفكرة العامة والمراجع المذكورة في أسفلها فقط</span></label>
+            <label class="opt"><input type="radio" name="q16_wikipedia" value="unknown" /><span class="opt-text">لا أعرف</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -861,10 +865,10 @@
         <div class="card" data-required="q17_ai_frequency">
           <span class="q-label">18. كيف تصف علاقتك الحالية بأدوات الذكاء الاصطناعي (<span class="ltr">AI / IA</span>)؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
-            <label class="opt"><input type="radio" name="q17_ai_frequency" value="never" /> لم أستعملها قط</label>
-            <label class="opt"><input type="radio" name="q17_ai_frequency" value="curious" /> جربتها مرة أو مرتين بدافع الفضول</label>
-            <label class="opt"><input type="radio" name="q17_ai_frequency" value="sometimes" /> أستعملها أحياناً في دراستي أو حياتي اليومية</label>
-            <label class="opt"><input type="radio" name="q17_ai_frequency" value="regularly" /> أستعملها بشكل منتظم في البحث أو التلخيص أو الترجمة</label>
+            <label class="opt"><input type="radio" name="q17_ai_frequency" value="never" /><span class="opt-text">لم أستعملها قط</span></label>
+            <label class="opt"><input type="radio" name="q17_ai_frequency" value="curious" /><span class="opt-text">جربتها مرة أو مرتين بدافع الفضول</span></label>
+            <label class="opt"><input type="radio" name="q17_ai_frequency" value="sometimes" /><span class="opt-text">أستعملها أحياناً في دراستي أو حياتي اليومية</span></label>
+            <label class="opt"><input type="radio" name="q17_ai_frequency" value="regularly" /><span class="opt-text">أستعملها بشكل منتظم في البحث أو التلخيص أو الترجمة</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -872,37 +876,37 @@
         <div class="card">
           <span class="q-label">19. ما هي أدوات الذكاء الاصطناعي التي سبق لك استعمالها؟ <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options two-col">
-            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="ChatGPT" /> <span class="ltr">ChatGPT</span></label>
-            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Gemini" /> <span class="ltr">Google Gemini</span></label>
-            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Claude" /> <span class="ltr">Claude</span></label>
-            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Copilot" /> <span class="ltr">Copilot</span></label>
-            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Perplexity" /> <span class="ltr">Perplexity</span></label>
-            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="NotebookLM" /> <span class="ltr">NotebookLM</span></label>
-            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Translate" /> <span class="ltr">DeepL / Google Translate</span></label>
-            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Elicit" /> <span class="ltr">Elicit</span></label>
-            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="none" /> لم أستعمل أياً منها</label>
+            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="ChatGPT" /><span class="opt-text"><span class="ltr">ChatGPT</span></span></label>
+            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Gemini" /><span class="opt-text"><span class="ltr">Google Gemini</span></span></label>
+            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Claude" /><span class="opt-text"><span class="ltr">Claude</span></span></label>
+            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Copilot" /><span class="opt-text"><span class="ltr">Copilot</span></span></label>
+            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Perplexity" /><span class="opt-text"><span class="ltr">Perplexity</span></span></label>
+            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="NotebookLM" /><span class="opt-text"><span class="ltr">NotebookLM</span></span></label>
+            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Translate" /><span class="opt-text"><span class="ltr">DeepL / Google Translate</span></span></label>
+            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="Elicit" /><span class="opt-text"><span class="ltr">Elicit</span></span></label>
+            <label class="opt"><input type="checkbox" name="q18_ai_tools" value="none" /><span class="opt-text">لم أستعمل أياً منها</span></label>
           </div>
         </div>
 
         <div class="card">
           <span class="q-label">20. في حال سبق لك استعمال الذكاء الاصطناعي، في أي المهام استعنت به؟ <span class="q-mode multi">يمكن اختيار أكثر من إجابة</span></span>
           <div class="options">
-            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="summarize" /> تلخيص نصوص أو مقالات طويلة</label>
-            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="translate" /> ترجمة نصوص من أو إلى الفرنسية / الإسبانية / الإنجليزية</label>
-            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="outline" /> صياغة خطة أولية (<span class="ltr">Plan</span>) لبحث أو عرض</label>
-            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="proofread" /> تصحيح الأخطاء اللغوية والإملائية</label>
-            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="find_refs" /> البحث عن مراجع وكتب تاريخية</label>
-            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="none" /> لم أستعمله في أي مما سبق</label>
+            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="summarize" /><span class="opt-text">تلخيص نصوص أو مقالات طويلة</span></label>
+            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="translate" /><span class="opt-text">ترجمة نصوص من أو إلى الفرنسية / الإسبانية / الإنجليزية</span></label>
+            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="outline" /><span class="opt-text">صياغة خطة أولية (<span class="ltr">Plan</span>) لبحث أو عرض</span></label>
+            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="proofread" /><span class="opt-text">تصحيح الأخطاء اللغوية والإملائية</span></label>
+            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="find_refs" /><span class="opt-text">البحث عن مراجع وكتب تاريخية</span></label>
+            <label class="opt"><input type="checkbox" name="q19_ai_tasks" value="none" /><span class="opt-text">لم أستعمله في أي مما سبق</span></label>
           </div>
         </div>
 
         <div class="card" data-required="q20_ai_hallucination">
           <span class="q-label">21. عندما تطلب من أداة مثل <span class="ltr">ChatGPT</span> أن تعطيك قائمة بخمسة كتب أو مقالات مع أرقام الصفحات حول «المغرب والأندلس في العصر القديم»، ما هو الموقف العلمي الصحيح تجاه الإجابة؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
-            <label class="opt"><input type="radio" name="q20_ai_hallucination" value="trust" /> اعتمادها مباشرة في البحث لأن الذكاء الاصطناعي لا يخطئ في المراجع</label>
-            <label class="opt"><input type="radio" name="q20_ai_hallucination" value="verify" /> التحقق من وجود كل مرجع ومؤلفه ومضمونه في مصادر وقواعد بيانات موثوقة، لأن الذكاء الاصطناعي قد يختلق مراجع غير حقيقية (ما يُعرف بـ «الهلوسة» / <span class="ltr">Hallucination</span>)</label>
-            <label class="opt"><input type="radio" name="q20_ai_hallucination" value="en_fr_only" /> قبولها فقط إذا كانت مكتوبة باللغة الإنجليزية أو الفرنسية</label>
-            <label class="opt"><input type="radio" name="q20_ai_hallucination" value="unknown" /> لا أعرف</label>
+            <label class="opt"><input type="radio" name="q20_ai_hallucination" value="trust" /><span class="opt-text">اعتمادها مباشرة في البحث لأن الذكاء الاصطناعي لا يخطئ في المراجع</span></label>
+            <label class="opt"><input type="radio" name="q20_ai_hallucination" value="verify" /><span class="opt-text">التحقق من وجود كل مرجع ومؤلفه ومضمونه في مصادر وقواعد بيانات موثوقة، لأن الذكاء الاصطناعي قد يختلق مراجع غير حقيقية (ما يُعرف بـ «الهلوسة» / <span class="ltr">Hallucination</span>)</span></label>
+            <label class="opt"><input type="radio" name="q20_ai_hallucination" value="en_fr_only" /><span class="opt-text">قبولها فقط إذا كانت مكتوبة باللغة الإنجليزية أو الفرنسية</span></label>
+            <label class="opt"><input type="radio" name="q20_ai_hallucination" value="unknown" /><span class="opt-text">لا أعرف</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
@@ -910,10 +914,10 @@
         <div class="card" data-required="q21_ai_ethics">
           <span class="q-label">22. أي من الممارسات التالية تُعدّ استعمالاً أخلاقياً ومقبولاً للذكاء الاصطناعي في البحث التاريخي الجامعي؟ <span class="req">*</span> <span class="q-mode single">إجابة واحدة فقط</span></span>
           <div class="options">
-            <label class="opt"><input type="radio" name="q21_ai_ethics" value="copy_paste" /> نسخ فقرات كاملة أنتجها الذكاء الاصطناعي وتقديمها على أنها من كتابتك الخاصة</label>
-            <label class="opt"><input type="radio" name="q21_ai_ethics" value="ethical" /> الاستعانة به لفهم فكرة صعبة، أو مقارنة ترجمات نص تاريخي، أو تنظيم خطة أولية، مع مراجعة كل معلومة وتوثيقها من مصادرها الأصلية</label>
-            <label class="opt"><input type="radio" name="q21_ai_ethics" value="fake_footnotes" /> الاعتماد عليه لكتابة الإحالات والحواشي السفلية دون قراءة الكتاب الأصلي</label>
-            <label class="opt"><input type="radio" name="q21_ai_ethics" value="unknown" /> لا أعرف</label>
+            <label class="opt"><input type="radio" name="q21_ai_ethics" value="copy_paste" /><span class="opt-text">نسخ فقرات كاملة أنتجها الذكاء الاصطناعي وتقديمها على أنها من كتابتك الخاصة</span></label>
+            <label class="opt"><input type="radio" name="q21_ai_ethics" value="ethical" /><span class="opt-text">الاستعانة به لفهم فكرة صعبة، أو مقارنة ترجمات نص تاريخي، أو تنظيم خطة أولية، مع مراجعة كل معلومة وتوثيقها من مصادرها الأصلية</span></label>
+            <label class="opt"><input type="radio" name="q21_ai_ethics" value="fake_footnotes" /><span class="opt-text">الاعتماد عليه لكتابة الإحالات والحواشي السفلية دون قراءة الكتاب الأصلي</span></label>
+            <label class="opt"><input type="radio" name="q21_ai_ethics" value="unknown" /><span class="opt-text">لا أعرف</span></label>
           </div>
           <div class="err-msg">يُرجى اختيار إجابة واحدة.</div>
         </div>
